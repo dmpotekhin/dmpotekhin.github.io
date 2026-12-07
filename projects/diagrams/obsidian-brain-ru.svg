@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+  <title id="title">Детерминированная архитектура памяти агентов</title>
+  <desc id="desc">MCP-инструменты передают сигналы и доказательства в детерминированный жизненный цикл. Предпочтения и снапшоты питают FTS5-поиск и контекст с лимитом токенов. Все примеры используют синтетические заметки.</desc>
+  <defs>
+    <style>
+      .box{fill:#121d2e;stroke:#5de2c2;stroke-width:1.5}.core{fill:#0d1422;stroke:#b3a1ff;stroke-width:2}.label{fill:#e6edf7;font:600 18px sans-serif}.small{fill:#a4b1c3;font:14px sans-serif}.arrow{stroke:#5de2c2;stroke-width:2;fill:none}
+    </style>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#5de2c2"/></marker>
+  </defs>
+  <rect class="box" x="35" y="45" width="205" height="80" rx="12"/><text class="label" x="62" y="80">MCP-инструменты</text><text class="small" x="70" y="105">JSON-RPC / stdio</text>
+  <path class="arrow" d="M240 85H340" marker-end="url(#a)"/>
+  <rect class="core" x="350" y="35" width="260" height="110" rx="14"/><text class="label" x="378" y="75">Детерминированный цикл</text><text class="small" x="385" y="102">сигналы + доказательства</text><text class="small" x="385" y="126">dry-run + идемпотентность</text>
+  <path class="arrow" d="M610 85H710" marker-end="url(#a)"/>
+  <rect class="box" x="720" y="45" width="205" height="80" rx="12"/><text class="label" x="755" y="80">Предпочтения</text><text class="small" x="755" y="105">снапшоты + rollback</text>
+  <rect class="box" x="155" y="250" width="250" height="80" rx="12"/><text class="label" x="195" y="285">SQLite FTS5</text><text class="small" x="195" y="310">полнотекстовый поиск</text>
+  <path class="arrow" d="M480 145V205H280V240" marker-end="url(#a)"/>
+  <rect class="box" x="555" y="250" width="250" height="80" rx="12"/><text class="label" x="595" y="285">Контекст с лимитом</text><text class="small" x="595" y="310">синтетические Markdown-заметки</text>
+  <path class="arrow" d="M480 145V205H680V240" marker-end="url(#a)"/>
+</svg>

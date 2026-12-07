@@ -1,215 +1,226 @@
-// ========================================
-// Main JavaScript for Theme and Language Toggle
-// ========================================
+function readPreference(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (error) {
+        return null;
+    }
+}
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize theme and language
-    initTheme();
-    initLanguage();
-    
-    // Set up event listeners
-    setupThemeToggle();
-    setupLanguageToggle();
-});
-
-// ========================================
-// Theme Management
-// ========================================
+function savePreference(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        return false;
+    }
+    return true;
+}
 
 function initTheme() {
-    // Check for saved theme preference or default to dark mode
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    applyTheme(savedTheme);
+    const savedTheme = readPreference('theme');
+    applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark');
 }
 
 function applyTheme(theme) {
-    const body = document.body;
-    const html = document.documentElement;
-    const themeIcon = document.querySelector('.theme-icon');
-    
-    if (theme === 'dark') {
-        body.classList.add('dark-theme');
-        html.classList.add('dark-theme');
-        if (themeIcon) themeIcon.textContent = '☀️';
-    } else {
-        body.classList.remove('dark-theme');
-        html.classList.remove('dark-theme');
-        if (themeIcon) themeIcon.textContent = '🌙';
+    const normalized = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.classList.toggle('dark-theme', normalized === 'dark');
+    if (document.body) {
+        document.body.classList.toggle('dark-theme', normalized === 'dark');
     }
-    
-    // Save theme preference
-    localStorage.setItem('theme', theme);
+    savePreference('theme', normalized);
+    updateControlLabels();
+}
+
+function updateControlLabels() {
+    const lang = document.documentElement.lang === 'ru' ? 'ru' : 'en';
+    const dark = document.documentElement.classList.contains('dark-theme');
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.querySelector('.theme-icon');
+    if (themeIcon) themeIcon.textContent = dark ? '☀' : '☾';
+    if (themeToggle) {
+        const label = dark
+            ? (lang === 'ru' ? 'Включить светлую тему' : 'Switch to light theme')
+            : (lang === 'ru' ? 'Включить тёмную тему' : 'Switch to dark theme');
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
+    }
+    const currentLang = document.getElementById('current-lang');
+    if (currentLang) currentLang.textContent = lang === 'ru' ? 'EN' : 'RU';
+    const langToggle = document.getElementById('lang-toggle');
+    if (langToggle) {
+        const label = lang === 'ru' ? 'Switch to English' : 'Переключить на русский';
+        langToggle.setAttribute('aria-label', label);
+        langToggle.setAttribute('title', label);
+    }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', dark ? '#070B14' : '#F4F7FB');
 }
 
 function setupThemeToggle() {
     const themeToggle = document.getElementById('theme-toggle');
     if (!themeToggle) return;
-    
     themeToggle.addEventListener('click', function() {
-        const currentTheme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        applyTheme(newTheme);
+        const dark = document.documentElement.classList.contains('dark-theme');
+        applyTheme(dark ? 'light' : 'dark');
     });
 }
 
-// ========================================
-// Language Management
-// ========================================
-
 function initLanguage() {
-    // Check for saved language preference or default to Russian
-    const savedLang = localStorage.getItem('language') || 'ru';
-    applyLanguage(savedLang);
+    const savedLang = readPreference('language');
+    applyLanguage(savedLang === 'ru' || savedLang === 'en' ? savedLang : 'en');
 }
 
 function applyLanguage(lang) {
-    const currentLangEl = document.getElementById('current-lang');
-    
-    // Update current language indicator
-    if (currentLangEl) {
-        currentLangEl.textContent = lang === 'ru' ? 'EN' : 'RU';
-    }
-    
-    // Update HTML lang attribute
-    document.documentElement.lang = lang;
-    
-    // Update all elements with language data attributes
-    updateTextContent(lang);
-    updatePlaceholders(lang);
-    
-    // Save language preference
-    localStorage.setItem('language', lang);
+    const normalized = lang === 'ru' ? 'ru' : 'en';
+    document.documentElement.lang = normalized;
+    updateTextContent(normalized);
+    updateLanguageBlocks(normalized);
+    updateTranslatedAttributes(normalized);
+    updateDocumentMetadata(normalized);
+    savePreference('language', normalized);
+    updateControlLabels();
+    document.dispatchEvent(new CustomEvent('portfolio:languagechange', {
+        detail: { language: normalized }
+    }));
 }
 
 function updateTextContent(lang) {
-    const attribute = `data-lang-${lang}`;
-    const elements = document.querySelectorAll(`[${attribute}]`);
-    
-    elements.forEach(element => {
-        const text = element.getAttribute(attribute);
-        if (text) {
-            // Check if element is a select option
-            if (element.tagName === 'OPTION') {
-                element.textContent = text;
-            } else if (element.innerHTML.includes('<')) {
-                // If element contains HTML tags, preserve them
-                const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = element.innerHTML;
-                
-                // Try to find text nodes and replace
-                const walker = document.createTreeWalker(
-                    tempDiv,
-                    NodeFilter.SHOW_TEXT,
-                    null,
-                    false
-                );
-                
-                // For complex content, just replace the innerHTML
-                element.innerHTML = text;
-            } else {
-                element.textContent = text;
-            }
-        }
+    document.querySelectorAll(`[data-lang-${lang}]`).forEach(element => {
+        const text = element.getAttribute(`data-lang-${lang}`);
+        if (text !== null) element.textContent = text;
     });
 }
 
-function updatePlaceholders(lang) {
-    const attribute = `data-placeholder-${lang}`;
-    const elements = document.querySelectorAll(`[${attribute}]`);
-    
-    elements.forEach(element => {
-        const placeholder = element.getAttribute(attribute);
-        if (placeholder) {
-            element.placeholder = placeholder;
-        }
+function updateLanguageBlocks(lang) {
+    document.querySelectorAll('[data-language]').forEach(element => {
+        const visible = element.getAttribute('data-language') === lang;
+        element.hidden = !visible;
+        element.setAttribute('lang', element.getAttribute('data-language'));
     });
+}
+
+function updateTranslatedAttributes(lang) {
+    const translations = [
+        ['data-placeholder-', 'placeholder'],
+        ['data-alt-', 'alt'],
+        ['data-aria-', 'aria-label'],
+        ['data-content-', 'content']
+    ];
+    translations.forEach(([prefix, attribute]) => {
+        document.querySelectorAll(`[${prefix}${lang}]`).forEach(element => {
+            const value = element.getAttribute(`${prefix}${lang}`);
+            if (value !== null) element.setAttribute(attribute, value);
+        });
+    });
+}
+
+function updateDocumentMetadata(lang) {
+    const root = document.documentElement;
+    const title = root.getAttribute(`data-title-${lang}`);
+    const description = root.getAttribute(`data-description-${lang}`);
+    if (title) {
+        document.title = title;
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', title);
+    }
+    if (description) {
+        const metaDescription = document.querySelector('meta[name="description"]');
+        const ogDescription = document.querySelector('meta[property="og:description"]');
+        if (metaDescription) metaDescription.setAttribute('content', description);
+        if (ogDescription) ogDescription.setAttribute('content', description);
+    }
+    const locale = document.querySelector('meta[property="og:locale"]');
+    if (locale) locale.setAttribute('content', lang === 'ru' ? 'ru_RU' : 'en_US');
 }
 
 function setupLanguageToggle() {
     const langToggle = document.getElementById('lang-toggle');
     if (!langToggle) return;
-    
     langToggle.addEventListener('click', function() {
-        const currentLang = document.documentElement.lang || 'ru';
-        const newLang = currentLang === 'ru' ? 'en' : 'ru';
-        applyLanguage(newLang);
+        applyLanguage(document.documentElement.lang === 'ru' ? 'en' : 'ru');
     });
 }
 
-// ========================================
-// Utility Functions
-// ========================================
+function setupMobileNavigation() {
+    const toggle = document.getElementById('nav-toggle');
+    const navigation = document.getElementById('primary-navigation');
+    if (!toggle || !navigation) return;
+    const mobileQuery = window.matchMedia('(max-width: 960px)');
 
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+    function close(returnFocus) {
+        navigation.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        if (returnFocus) toggle.focus();
+    }
+
+    function synchronize() {
+        if (mobileQuery.matches) {
+            close(false);
+        } else {
+            navigation.hidden = false;
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    toggle.addEventListener('click', function() {
+        const open = navigation.hidden;
+        navigation.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+    });
+    navigation.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileQuery.matches) close(false);
+        });
+    });
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && mobileQuery.matches && !navigation.hidden) {
+            close(true);
         }
     });
-});
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', synchronize);
+    synchronize();
+}
 
-// Add animation on scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+function setupAnchorScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(event) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (!target) return;
+            event.preventDefault();
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            history.replaceState(null, '', this.getAttribute('href'));
+        });
     });
-}, observerOptions);
+}
 
-// Observe sections for animation
-document.querySelectorAll('.section, .achievement-card, .experience-card, .education-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
+document.addEventListener('DOMContentLoaded', function() {
+    initTheme();
+    initLanguage();
+    setupThemeToggle();
+    setupLanguageToggle();
+    setupMobileNavigation();
+    setupAnchorScrolling();
 });
 
-// ========================================
-// Keyboard Shortcuts
-// ========================================
-
-document.addEventListener('keydown', function(e) {
-    // Ctrl/Cmd + K: Toggle theme
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        const themeToggle = document.getElementById('theme-toggle');
-        if (themeToggle) themeToggle.click();
+document.addEventListener('keydown', function(event) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        const toggle = document.getElementById('theme-toggle');
+        if (toggle) toggle.click();
     }
-    
-    // Ctrl/Cmd + L: Toggle language
-    if ((e.ctrlKey || e.metaKey) && e.key === 'l') {
-        e.preventDefault();
-        const langToggle = document.getElementById('lang-toggle');
-        if (langToggle) langToggle.click();
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') {
+        event.preventDefault();
+        const toggle = document.getElementById('lang-toggle');
+        if (toggle) toggle.click();
     }
 });
-
-// ========================================
-// Print Support
-// ========================================
 
 window.addEventListener('beforeprint', function() {
-    // Ensure light theme for printing
-    document.body.classList.remove('dark-theme');
+    if (document.body) document.body.classList.remove('dark-theme');
 });
 
 window.addEventListener('afterprint', function() {
-    // Restore theme after printing
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
+    if (document.body && readPreference('theme') === 'dark') {
         document.body.classList.add('dark-theme');
     }
 });

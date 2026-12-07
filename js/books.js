@@ -10,6 +10,21 @@ let currentAuthorFilter = 'all';
 let currentSearchQuery = '';
 let currentSort = 'title-asc';
 
+const genreTranslations = {
+    '📖 Художественная литература': '📖 Fiction',
+    '🧠 Саморазвитие / Бизнес / Психология': '🧠 Self-development / Business / Psychology',
+    '💻 IT / QA / Разработка': '💻 IT / QA / Software Development',
+    '🌍 История / Страноведение': '🌍 History / Regional Studies'
+};
+
+function bookLanguage() {
+    return document.documentElement.lang === 'ru' ? 'ru' : 'en';
+}
+
+function localizedGenre(genre, lang = bookLanguage()) {
+    return lang === 'en' ? (genreTranslations[genre] || genre.replace(/[📖🧠💻🌍]\s*/, '')) : genre;
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Check if we're on the books page
     if (typeof booksData === 'undefined') {
@@ -66,7 +81,9 @@ function populateGenreDropdown() {
     genres.forEach(genre => {
         const option = document.createElement('option');
         option.value = genre;
-        option.textContent = genre;
+        option.setAttribute('data-lang-ru', genre);
+        option.setAttribute('data-lang-en', localizedGenre(genre, 'en'));
+        option.textContent = localizedGenre(genre);
         genreFilter.appendChild(option);
     });
 }
@@ -98,44 +115,35 @@ function populateAuthorsDropdown() {
 function buildStats() {
     const statsGrid = document.getElementById('stats-grid');
     if (!statsGrid) return;
-    
-    // Count books per genre
+
     const genreCounts = {};
     allBooks.forEach(book => {
         genreCounts[book.genre] = (genreCounts[book.genre] || 0) + 1;
     });
-    
-    // Genre emoji mapping
-    const genreEmojis = {
-        '📖 Художественная литература': '📖',
-        '🧠 Саморазвитие / Бизнес / Психология': '🧠',
-        '💻 IT / QA / Разработка': '💻',
-        '🌍 История / Страноведение': '🌍'
-    };
-    
-    // Get the largest genre for highlight
+
     const genreEntries = Object.entries(genreCounts);
     genreEntries.sort((a, b) => b[1] - a[1]);
     const largestGenre = genreEntries[0] ? genreEntries[0][0] : null;
-    
-    // Create stat cards
+
     genreEntries.forEach(([genre, count]) => {
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
         card.className = 'stat-card';
-        if (genre === largestGenre) {
-            card.classList.add('highlight');
-        }
-        
-        // Extract emoji from genre or use fallback
-        const emoji = genreEmojis[genre] || '📚';
-        
+        card.dataset.genre = genre;
+        card.setAttribute('aria-pressed', 'false');
+        if (genre === largestGenre) card.classList.add('highlight');
+
+        const emoji = genre.trim().split(' ')[0] || '📚';
         card.innerHTML = `
-            <span class="stat-emoji">${emoji}</span>
+            <span class="stat-emoji" aria-hidden="true">${emoji}</span>
             <span class="stat-number">${count}</span>
-            <span class="stat-label" data-lang-ru="${genre}" data-lang-en="${genre.replace(/[📖🧠💻🌍]\s*/, '')}">${genre}</span>
+            <span class="stat-label"></span>
         `;
-        
-        // Make stat cards clickable - filter by that genre
+        const label = card.querySelector('.stat-label');
+        label.setAttribute('data-lang-ru', genre);
+        label.setAttribute('data-lang-en', localizedGenre(genre, 'en'));
+        label.textContent = localizedGenre(genre);
+
         card.addEventListener('click', function() {
             const genreFilter = document.getElementById('genre-filter');
             if (genreFilter) {
@@ -144,18 +152,14 @@ function buildStats() {
                 applyFilters();
             }
         });
-        
-        card.style.cursor = 'pointer';
-        card.title = `Фильтровать: ${genre}`;
-        
+
         statsGrid.appendChild(card);
     });
-    
-    // Update total count
+
+    updateBookLanguage();
+
     const totalBooksEl = document.getElementById('total-books');
-    if (totalBooksEl) {
-        totalBooksEl.textContent = allBooks.length;
-    }
+    if (totalBooksEl) totalBooksEl.textContent = allBooks.length;
 }
 
 // ========================================
@@ -255,10 +259,10 @@ function applyFilters() {
         return matchesGenre && matchesAuthor && matchesSearch;
     });
     
-    // Sort the filtered results
     sortBooks();
-    
-    // Render the books
+    document.querySelectorAll('.stat-card[data-genre]').forEach(card => {
+        card.setAttribute('aria-pressed', String(card.dataset.genre === currentGenreFilter));
+    });
     renderBooks();
 }
 
@@ -306,13 +310,8 @@ function renderBooks() {
         shownBooksEl.textContent = filteredBooks.length;
     }
     
-    // Show/hide no results message
-    if (filteredBooks.length === 0) {
-        if (noResults) noResults.style.display = 'block';
-        return;
-    } else {
-        if (noResults) noResults.style.display = 'none';
-    }
+    if (noResults) noResults.hidden = filteredBooks.length !== 0;
+    if (filteredBooks.length === 0) return;
     
     // Create book cards
     filteredBooks.forEach((book, index) => {
@@ -360,20 +359,22 @@ function createBookCard(book, index) {
     card.appendChild(title);
     card.appendChild(author);
     
-    // Add notes button and expandable section if notes exist
     if (hasNotes) {
         card.classList.add('has-notes');
-        
+
         const notesBtn = document.createElement('button');
+        notesBtn.type = 'button';
         notesBtn.className = 'book-notes-btn';
-        notesBtn.textContent = '📝 Заметки';
-        notesBtn.title = 'Читать заметки';
+        notesBtn.setAttribute('aria-expanded', 'false');
+        notesBtn.setAttribute('aria-controls', `book-notes-${index}`);
         card.appendChild(notesBtn);
-        
-        // Expandable notes section
+
         const notesPanel = document.createElement('div');
         notesPanel.className = 'book-notes-panel';
-        
+        notesPanel.id = `book-notes-${index}`;
+        notesPanel.lang = 'ru';
+        notesPanel.hidden = true;
+
         const note = bookNotes[book.title];
         notesPanel.innerHTML = `
             <div class="book-notes-theses">
@@ -382,20 +383,44 @@ function createBookCard(book, index) {
                 </ol>
             </div>
             <div class="book-notes-takeaway">
-                <strong>💡 Вывод:</strong> ${note.takeaway}
+                <strong data-lang-en="💡 Takeaway:" data-lang-ru="💡 Вывод:">${bookLanguage() === 'ru' ? '💡 Вывод:' : '💡 Takeaway:'}</strong> ${note.takeaway}
             </div>
         `;
         card.appendChild(notesPanel);
-        
-        // Toggle notes on click
+
         notesBtn.addEventListener('click', function(e) {
             e.stopPropagation();
             const isOpen = card.classList.toggle('notes-open');
-            notesBtn.textContent = isOpen ? '📝 Скрыть' : '📝 Заметки';
+            notesBtn.setAttribute('aria-expanded', String(isOpen));
+            notesPanel.hidden = !isOpen;
+            updateNotesButton(notesBtn, isOpen);
         });
+        updateNotesButton(notesBtn, false);
     }
-    
+
     return card;
+}
+
+function updateNotesButton(button, isOpen) {
+    const english = isOpen ? '📝 Hide notes' : '📝 Notes';
+    const russian = isOpen ? '📝 Скрыть заметки' : '📝 Заметки';
+    button.setAttribute('data-lang-en', english);
+    button.setAttribute('data-lang-ru', russian);
+    button.setAttribute('aria-label', bookLanguage() === 'ru' ? russian : english);
+    button.textContent = bookLanguage() === 'ru' ? russian : english;
+}
+
+function updateBookLanguage() {
+    const lang = bookLanguage();
+    document.querySelectorAll('.stat-card[data-genre]').forEach(card => {
+        const genre = card.dataset.genre;
+        const label = lang === 'ru' ? `Фильтровать: ${genre}` : `Filter by ${localizedGenre(genre, 'en')}`;
+        card.setAttribute('aria-label', label);
+        card.title = label;
+    });
+    document.querySelectorAll('.book-notes-btn').forEach(button => {
+        updateNotesButton(button, button.getAttribute('aria-expanded') === 'true');
+    });
 }
 
 function animateBookCards() {
@@ -488,36 +513,4 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-// ========================================
-// Accessibility: Announce results
-// ========================================
-
-function announceResults() {
-    const announcement = document.createElement('div');
-    announcement.setAttribute('role', 'status');
-    announcement.setAttribute('aria-live', 'polite');
-    announcement.style.position = 'absolute';
-    announcement.style.left = '-10000px';
-    announcement.style.width = '1px';
-    announcement.style.height = '1px';
-    announcement.style.overflow = 'hidden';
-    
-    const currentLang = document.documentElement.lang || 'ru';
-    const message = currentLang === 'ru' 
-        ? `Найдено книг: ${filteredBooks.length}`
-        : `Found ${filteredBooks.length} books`;
-    
-    announcement.textContent = message;
-    document.body.appendChild(announcement);
-    
-    setTimeout(() => {
-        document.body.removeChild(announcement);
-    }, 1000);
-}
-
-// Call announceResults when filters change
-const originalApplyFilters = applyFilters;
-applyFilters = function() {
-    originalApplyFilters();
-    announceResults();
-};
+document.addEventListener('portfolio:languagechange', updateBookLanguage);

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">Диаграмма компонентов DaData Parser</title>
+  <desc id="desc">Вход CLI проходит через обработку с состоянием checkpoint/resume, ограничителем скорости и клиентом DaData API. В офлайн-наборе тестов живой API заменяет локальный mock-сервер. Вывод — Excel-книга с защитой от инъекций.</desc>
+  <defs>
+    <style>
+      .box{fill:#121d2e;stroke:#5de2c2;stroke-width:1.5}.core{fill:#0d1422;stroke:#b3a1ff;stroke-width:2}.test{fill:#121d2e;stroke:#f2c14e;stroke-width:1.5;stroke-dasharray:6 4}.label{fill:#e6edf7;font:600 17px sans-serif}.small{fill:#a4b1c3;font:13px sans-serif}.arrow{stroke:#5de2c2;stroke-width:2;fill:none}
+    </style>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#5de2c2"/></marker>
+  </defs>
+  <rect class="box" x="30" y="55" width="190" height="76" rx="12"/><text class="label" x="58" y="88">Вход CLI</text><text class="small" x="58" y="112">идентификаторы (синтетические в тестах)</text>
+  <path class="arrow" d="M220 93H300" marker-end="url(#a)"/>
+  <rect class="core" x="300" y="40" width="240" height="106" rx="14"/><text class="label" x="330" y="76">Обработка</text><text class="small" x="330" y="102">состояние checkpoint / resume</text><text class="small" x="330" y="124">блокировка от параллельных запусков</text>
+  <path class="arrow" d="M540 93H620" marker-end="url(#a)"/>
+  <rect class="box" x="620" y="55" width="180" height="76" rx="12"/><text class="label" x="648" y="88">Ограничитель скорости</text><text class="small" x="648" y="112">темп запросов к API</text>
+  <path class="arrow" d="M710 131V190" marker-end="url(#a)"/>
+  <rect class="box" x="600" y="195" width="220" height="76" rx="12"/><text class="label" x="628" y="228">Клиент DaData API</text><text class="small" x="628" y="252">не используется в офлайн-наборе</text>
+  <rect class="test" x="330" y="195" width="220" height="76" rx="12"/><text class="label" x="360" y="228">Локальный mock-сервер</text><text class="small" x="360" y="252">замена API только для тестов</text>
+  <path class="arrow" d="M550 233H596" marker-end="url(#a)"/>
+  <path class="arrow" d="M710 271V330H420V360" marker-end="url(#a)"/>
+  <rect class="box" x="300" y="330" width="240" height="76" rx="12"/><text class="label" x="330" y="362">Запись Excel</text><text class="small" x="330" y="386">защита от spreadsheet-инъекций</text>
+  <text class="small" x="620" y="330">Сплошная рамка: реализовано</text>
+  <text class="small" x="620" y="352">Пунктир жёлтый: только для тестов</text>
+</svg>

@@ -79,6 +79,9 @@
 }
 .travel-filters {
     display: flex;
+    min-width: 0;
+    margin: 0;
+    border: 0;
     gap: 8px;
     align-items: center;
     padding: 0 16px 10px;
@@ -90,6 +93,7 @@
 .travel-filters label {
     display: flex;
     align-items: center;
+    min-height: 44px;
     gap: 5px;
     cursor: pointer;
     user-select: none;
@@ -114,11 +118,19 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    width: 100%;
+    min-height: 44px;
     padding: 7px 16px;
-    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    font: inherit;
     font-size: 0.9rem;
+    cursor: pointer;
     transition: background 0.15s;
 }
+.travel-item.travel-empty { cursor: default; color: var(--travel-panel-muted); }
 .travel-item:hover { background: var(--travel-list-hover); }
 .travel-item .dot {
     width: 8px;
@@ -149,6 +161,13 @@
     border-top: 1px solid var(--travel-panel-border);
 }
 
+.maplibregl-ctrl-group button,
+.maplibregl-ctrl-fullscreen,
+.maplibregl-popup-close-button {
+    width: 44px;
+    height: 44px;
+}
+.maplibregl-popup-close-button { font-size: 24px; }
 .maplibregl-popup-content {
     font-family: inherit;
     border-radius: 10px;
@@ -217,6 +236,7 @@
     color: #eef2ff;
 }
 .globe-title {
+    margin: 0;
     font-size: 1.08rem;
     font-weight: 700;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
@@ -291,6 +311,11 @@
 
 /* Country-flag HTML markers (globe.gl htmlElementsData layer) */
 .globe-flag {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     font-size: 24px;
     line-height: 1;
     cursor: pointer;

@@ -8,3 +8,8 @@ __pycache__/
 # IDE / OS
 .idea/
 .DS_Store
+
+# Generated portfolio artifacts and local-only internal drafts
+dist/
+preview-content/
+artifacts/review/

@@ -1,139 +1,147 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en"
+      data-title-en="Books Collection — Dmitry Potekhin"
+      data-title-ru="Коллекция книг — Дмитрий Потехин"
+      data-description-en="Dmitry Potekhin's book collection with search, filters, sorting and reading notes."
+      data-description-ru="Коллекция книг Дмитрия Потехина с поиском, фильтрами, сортировкой и заметками о прочитанном.">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dmitry Potekhin - Book Collection">
-    <title>Books Collection - Dmitry Potekhin</title>
+    <meta name="description" content="Dmitry Potekhin's book collection with search, filters, sorting and reading notes.">
+    <meta name="theme-color" content="#070B14">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Books Collection — Dmitry Potekhin">
+    <meta property="og:description" content="A living technical and humanities library with search, filters and reading notes.">
+    <meta property="og:url" content="https://dmpotekhin.github.io/books.html">
+    <meta property="og:image" content="https://dmpotekhin.github.io/images/dmitry-potekhin-profile.jpg">
+    <meta property="og:locale" content="en_US">
+    <link rel="canonical" href="https://dmpotekhin.github.io/books.html">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>Books Collection — Dmitry Potekhin</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/portfolio.css">
     <script>
         (function() {
-            var theme = localStorage.getItem('theme');
-            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) || !theme) {
-                document.documentElement.classList.add('dark-theme');
-            }
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (error) {}
+            if (theme !== 'light') document.documentElement.classList.add('dark-theme');
         })();
     </script>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav class="navbar">
-            <div class="container">
-                <div class="nav-brand">
-                    <h1>Dmitry Potekhin</h1>
-                    <p class="subtitle" data-lang-ru="Коллекция книг" data-lang-en="Book Collection">Коллекция книг</p>
-                </div>
-                <div class="nav-controls">
-                    <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
-                        <span class="theme-icon">🌙</span>
-                    </button>
-                    <button id="lang-toggle" class="btn-lang" aria-label="Toggle language">
-                        <span id="current-lang">EN</span>
-                    </button>
-                    <a href="index.html" class="btn-nav" data-lang-ru="👤 Резюме" data-lang-en="👤 Resume">👤 Resume</a>
-                    <a href="travel.html" class="btn-nav" data-lang-ru="🗺️ Карта" data-lang-en="🗺️ Travel">🗺️ Travel</a>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main class="container">
-        <!-- Books Header -->
-        <section class="books-header">
-            <h2 data-lang-ru="📚 Моя библиотека" data-lang-en="📚 My Library">📚 Моя библиотека</h2>
-            <p class="books-count"><span data-lang-ru="Всего книг:" data-lang-en="Total books:">Всего книг:</span> <span id="total-books">521</span></p>
-        </section>
-        <!-- Books Stats (dynamic: populated by JS) -->
-        <section class="books-stats">
-            <h3 data-lang-ru="📊 Разбивка по категориям" data-lang-en="📊 Breakdown by Category">📊 Разбивка по категориям</h3>
-            <div class="stats-grid" id="stats-grid">
-                <!-- Populated by JavaScript -->
-            </div>
-        </section>
-
-        <!-- Search and Filter -->
-        <section class="books-controls">
-            <div class="search-box">
-                <input 
-                    type="text" 
-                    id="search-input" 
-                    placeholder="Поиск по названию или автору..." 
-                    data-placeholder-ru="Поиск по названию или автору..."
-                    data-placeholder-en="Search by title or author..."
-                >
-                <span class="search-icon">🔍</span>
-            </div>
-            
-            <div class="filter-section">
-                <label for="genre-filter" data-lang-ru="Фильтр по жанру:" data-lang-en="Filter by genre:">Фильтр по жанру:</label>
-                <select id="genre-filter">
-                    <option value="all" data-lang-ru="Все жанры" data-lang-en="All genres">Все жанры</option>
-                    <!-- Genres will be populated by JavaScript -->
-                </select>
-            </div>
-
-            <div class="filter-section">
-                <label for="author-filter" data-lang-ru="Фильтр по автору:" data-lang-en="Filter by author:">Фильтр по автору:</label>
-                <select id="author-filter">
-                    <option value="all" data-lang-ru="Все авторы" data-lang-en="All authors">Все авторы</option>
-                    <!-- Authors will be populated by JavaScript -->
-                </select>
-            </div>
-
-            <div class="sort-section">
-                <label for="sort-select" data-lang-ru="Сортировка:" data-lang-en="Sort by:">Сортировка:</label>
-                <select id="sort-select">
-                    <option value="title-asc" data-lang-ru="Название (А-Я)" data-lang-en="Title (A-Z)">Название (А-Я)</option>
-                    <option value="title-desc" data-lang-ru="Название (Я-А)" data-lang-en="Title (Z-A)">Название (Я-А)</option>
-                    <option value="author-asc" data-lang-ru="Автор (А-Я)" data-lang-en="Author (A-Z)">Автор (А-Я)</option>
-                    <option value="author-desc" data-lang-ru="Автор (Я-А)" data-lang-en="Author (Z-A)">Автор (Я-А)</option>
-                    <option value="genre-asc" data-lang-ru="Жанр (А-Я)" data-lang-en="Genre (A-Z)">Жанр (А-Я)</option>
-                    <option value="genre-desc" data-lang-ru="Жанр (Я-А)" data-lang-en="Genre (Z-A)">Жанр (Я-А)</option>
-                </select>
-            </div>
-
-            <button id="reset-filters" class="btn-reset" data-lang-ru="Сбросить фильтры" data-lang-en="Reset filters">Сбросить фильтры</button>
-        </section>
-
-        <!-- Results Info -->
-        <section class="results-info">
-            <p class="results-info-text"><span data-lang-ru="Показано книг:" data-lang-en="Showing books:">Показано книг:</span> <span id="shown-books">521</span></p>
-        </section>
-
-        <!-- Books Grid -->
-        <section class="books-grid" id="books-container">
-            <!-- Books will be populated by JavaScript -->
-        </section>
-
-        <!-- No Results Message -->
-        <div id="no-results" class="no-results" style="display: none;">
-            <p data-lang-ru="Книги не найдены. Попробуйте изменить параметры поиска." data-lang-en="No books found. Try changing your search criteria.">Книги не найдены. Попробуйте изменить параметры поиска.</p>
-        </div>
-
-        <!-- Loading Indicator -->
-        <div id="loading" class="loading">
-            <div class="spinner"></div>
-            <p data-lang-ru="Загрузка книг..." data-lang-en="Loading books...">Загрузка книг...</p>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer>
+<a class="skip-link" href="#main-content" data-lang-en="Skip to main content" data-lang-ru="Перейти к основному содержанию">Skip to main content</a>
+<header>
+    <nav class="navbar" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-ru="Основная навигация">
         <div class="container">
-            <p>&copy; 2026 Dmitry Potekhin. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="mailto:dvpotekhin@gmail.com">Email</a>
-                <a href="https://t.me/dmpotekhin" target="_blank">Telegram</a>
-                <a href="https://github.com/dmpotekhin" target="_blank">GitHub</a>
+            <div class="nav-brand">
+                <p class="brand-name"><a href="index.html">Dmitry Potekhin</a></p>
+                <p class="subtitle">QA Automation & AI Systems Engineer</p>
+            </div>
+            <div class="nav-links" id="primary-navigation">
+                <a href="projects.html" data-lang-en="Projects" data-lang-ru="Проекты">Projects</a>
+                <a href="projects/qa-automation.html" data-lang-en="QA Engineering" data-lang-ru="QA Engineering">QA Engineering</a>
+                <a href="notes/index.html" data-lang-en="Notes" data-lang-ru="Заметки">Notes</a>
+                <a href="index.html#experience" data-lang-en="Experience" data-lang-ru="Опыт">Experience</a>
+                <a href="books.html" aria-current="page" data-lang-en="Books" data-lang-ru="Книги">Books</a>
+                <a href="travel.html" data-lang-en="Travel" data-lang-ru="Путешествия">Travel</a>
+                <a href="index.html#contact" data-lang-en="Contact" data-lang-ru="Контакты">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="nav-toggle" class="btn-icon nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" data-aria-en="Open or close navigation" data-aria-ru="Открыть или закрыть навигацию">☰</button>
+                <button id="theme-toggle" class="btn-icon" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☀</span></button>
+                <button id="lang-toggle" class="btn-lang" type="button" aria-label="Переключить на русский"><span id="current-lang">RU</span></button>
             </div>
         </div>
-    </footer>
+    </nav>
+</header>
 
-    <script src="js/books-data.js"></script>
-    <script src="js/notes-data.js"></script>
-    <script src="js/books.js"></script>
-    <script src="js/main.js"></script>
+<main id="main-content" class="container">
+    <section class="books-header" aria-labelledby="books-title">
+        <div class="breadcrumbs"><a href="index.html" data-lang-en="Home" data-lang-ru="Главная">Home</a><span aria-hidden="true">/</span><span data-lang-en="Books" data-lang-ru="Книги">Books</span></div>
+        <p class="eyebrow" data-lang-en="Beyond the resume" data-lang-ru="За пределами резюме">Beyond the resume</p>
+        <h1 id="books-title" data-lang-en="My Library" data-lang-ru="Моя библиотека">My Library</h1>
+        <p class="section-intro" data-lang-en="A living collection of technical and humanities books, with searchable reading notes where available." data-lang-ru="Живая коллекция технических и гуманитарных книг с поиском и заметками о прочитанном.">A living collection of technical and humanities books, with searchable reading notes where available.</p>
+        <p class="books-count"><span data-lang-ru="Всего книг:" data-lang-en="Total books:">Total books:</span> <span id="total-books">601</span></p>
+    </section>
+
+    <section class="books-stats" aria-labelledby="books-stats-title">
+        <h2 id="books-stats-title" data-lang-ru="Разбивка по категориям" data-lang-en="Breakdown by Category">Breakdown by Category</h2>
+        <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <section class="books-controls" aria-label="Book search and filters" data-aria-en="Book search and filters" data-aria-ru="Поиск и фильтры книг">
+        <div class="search-box">
+            <label class="sr-only" for="search-input" data-lang-en="Search by title, author or genre" data-lang-ru="Поиск по названию, автору или жанру">Search by title, author or genre</label>
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search by title or author..."
+                data-placeholder-ru="Поиск по названию или автору..."
+                data-placeholder-en="Search by title or author..."
+                autocomplete="off"
+            >
+            <span class="search-icon" aria-hidden="true">⌕</span>
+        </div>
+
+        <div class="filter-section">
+            <label for="genre-filter" data-lang-ru="Фильтр по жанру:" data-lang-en="Filter by genre:">Filter by genre:</label>
+            <select id="genre-filter">
+                <option value="all" data-lang-ru="Все жанры" data-lang-en="All genres">All genres</option>
+            </select>
+        </div>
+
+        <div class="filter-section">
+            <label for="author-filter" data-lang-ru="Фильтр по автору:" data-lang-en="Filter by author:">Filter by author:</label>
+            <select id="author-filter">
+                <option value="all" data-lang-ru="Все авторы" data-lang-en="All authors">All authors</option>
+            </select>
+        </div>
+
+        <div class="sort-section">
+            <label for="sort-select" data-lang-ru="Сортировка:" data-lang-en="Sort by:">Sort by:</label>
+            <select id="sort-select">
+                <option value="title-asc" data-lang-ru="Название (А-Я)" data-lang-en="Title (A-Z)">Title (A-Z)</option>
+                <option value="title-desc" data-lang-ru="Название (Я-А)" data-lang-en="Title (Z-A)">Title (Z-A)</option>
+                <option value="author-asc" data-lang-ru="Автор (А-Я)" data-lang-en="Author (A-Z)">Author (A-Z)</option>
+                <option value="author-desc" data-lang-ru="Автор (Я-А)" data-lang-en="Author (Z-A)">Author (Z-A)</option>
+                <option value="genre-asc" data-lang-ru="Жанр (А-Я)" data-lang-en="Genre (A-Z)">Genre (A-Z)</option>
+                <option value="genre-desc" data-lang-ru="Жанр (Я-А)" data-lang-en="Genre (Z-A)">Genre (Z-A)</option>
+            </select>
+        </div>
+
+        <button id="reset-filters" class="btn-reset" type="button" data-lang-ru="Сбросить фильтры" data-lang-en="Reset filters">Reset filters</button>
+    </section>
+
+    <section class="results-info" aria-label="Search results" data-aria-en="Search results" data-aria-ru="Результаты поиска">
+        <p class="results-info-text" role="status" aria-live="polite" aria-atomic="true"><span data-lang-ru="Показано книг:" data-lang-en="Showing books:">Showing books:</span> <span id="shown-books">601</span></p>
+    </section>
+
+    <section class="books-grid" id="books-container" aria-label="Books" data-aria-en="Books" data-aria-ru="Книги"></section>
+
+    <div id="no-results" class="no-results" hidden>
+        <p data-lang-ru="Книги не найдены. Попробуйте изменить параметры поиска." data-lang-en="No books found. Try changing your search criteria.">No books found. Try changing your search criteria.</p>
+    </div>
+
+    <div id="loading" class="loading" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <p data-lang-ru="Загрузка книг..." data-lang-en="Loading books...">Loading books...</p>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Dmitry Potekhin. <span data-lang-en="All rights reserved." data-lang-ru="Все права защищены.">All rights reserved.</span></p>
+        <div class="footer-links">
+            <a href="mailto:dvpotekhin@gmail.com">Email</a>
+            <a href="https://t.me/dmpotekhin" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://github.com/dmpotekhin" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/books-data.js"></script>
+<script src="js/notes-data.js"></script>
+<script src="js/books.js"></script>
+<script src="js/main.js?v=20261207"></script>
 </body>
 </html>

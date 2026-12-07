@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-title-en="Projects — Dmitry Potekhin"
+      data-title-ru="Проекты — Дмитрий Потехин"
+      data-description-en="Engineering projects by Dmitry Potekhin: QA automation, AI systems, RAG, local AI and developer tooling, each with stack and implementation notes."
+      data-description-ru="Инженерные проекты Дмитрия Потехина: QA-автоматизация, AI-системы, RAG, локальный AI и инструменты разработки — со стеком и заметками о реализации.">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Engineering projects by Dmitry Potekhin: QA automation, AI systems, RAG, local AI and developer tooling, each with stack and implementation notes.">
+    <meta name="theme-color" content="#070B14">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects — Dmitry Potekhin">
+    <meta property="og:description" content="Engineering projects with stack and implementation notes: QA automation, AI systems, RAG and local AI.">
+    <meta property="og:url" content="https://dmpotekhin.github.io/projects.html">
+    <meta property="og:image" content="https://dmpotekhin.github.io/images/dmitry-potekhin-profile.jpg">
+    <meta property="og:locale" content="en_US">
+    <link rel="canonical" href="https://dmpotekhin.github.io/projects.html">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>Projects — Dmitry Potekhin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <script>
+        (function() {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (error) {}
+            if (theme !== 'light') document.documentElement.classList.add('dark-theme');
+        })();
+    </script>
+    <style>
+        /* ---- Projects page: self-contained card + carousel styles ---- */
+        .pp-header { padding: 2.5rem 0 1.5rem; }
+        .pp-count { margin-top: 0.5rem; color: #5b6b82; font-size: 0.95rem; }
+        .dark-theme .pp-count { color: #9fb0c8; }
+
+        .pp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .pp-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+        .dark-theme .pp-card {
+            border-color: #1e293b;
+            background: #0d1422;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        .pp-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .pp-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            background: #f8fafc;
+        }
+        .dark-theme .pp-badge { border-color: #243149; color: #b6c4da; background: #131c2e; }
+        .pp-badge-cat { border-color: #c7d2fe; color: #4338ca; background: #eef2ff; }
+        .dark-theme .pp-badge-cat { border-color: #3730a3; color: #c7d2fe; background: #1e1b4b; }
+
+        .pp-title { margin: 0; font-size: 1.3rem; line-height: 1.25; color: #0f172a; }
+        .dark-theme .pp-title { color: #f1f5f9; }
+        .pp-summary { margin: 0; font-size: 0.95rem; line-height: 1.55; color: #475569; }
+        .dark-theme .pp-summary { color: #aebdd3; }
+
+        .pp-carousel {
+            border: 1px solid #eef2f7;
+            border-radius: 12px;
+            padding: 1rem;
+            background: #f8fafc;
+            outline: none;
+        }
+        .pp-carousel:focus-visible { box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.35); }
+        .dark-theme .pp-carousel { border-color: #1e293b; background: #0a1120; }
+
+        .pp-slide-type {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6366f1;
+            margin-bottom: 0.4rem;
+        }
+        .pp-slide-title { margin: 0 0 0.5rem; font-size: 1.05rem; color: #0f172a; }
+        .dark-theme .pp-slide-title { color: #f1f5f9; }
+        .pp-slide-body { margin: 0; font-size: 0.92rem; line-height: 1.6; color: #475569; }
+        .dark-theme .pp-slide-body { color: #aebdd3; }
+        .pp-slide-bullets { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; line-height: 1.6; color: #475569; }
+        .dark-theme .pp-slide-bullets { color: #aebdd3; }
+        .pp-slide-bullets li { margin-bottom: 0.3rem; }
+
+        .pp-carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+        }
+        .pp-nav {
+            width: 2rem; height: 2rem;
+            border-radius: 999px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #334155;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .pp-nav:hover { border-color: #6366f1; color: #4338ca; }
+        .dark-theme .pp-nav { border-color: #243149; background: #131c2e; color: #cbd5e1; }
+        .dark-theme .pp-nav:hover { border-color: #6366f1; color: #c7d2fe; }
+        .pp-dots { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .pp-dot {
+            width: 0.55rem; height: 0.55rem;
+            padding: 0;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+        }
+        .pp-dot.is-active { background: #6366f1; }
+        .dark-theme .pp-dot { background: #334155; }
+        .dark-theme .pp-dot.is-active { background: #818cf8; }
+
+        .pp-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .pp-chip {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            background: #f8fafc;
+        }
+        .dark-theme .pp-chip { border-color: #243149; color: #b6c4da; background: #131c2e; }
+
+        .pp-github {
+            align-self: flex-start;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4338ca;
+            text-decoration: none;
+        }
+        .pp-github:hover { text-decoration: underline; }
+        .dark-theme .pp-github { color: #a5b4fc; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pp-dot, .pp-nav { transition: none; }
+        }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-lang-en="Skip to main content" data-lang-ru="Перейти к основному содержанию">Skip to main content</a>
+<header>
+    <nav class="navbar" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-ru="Основная навигация">
+        <div class="container">
+            <div class="nav-brand">
+                <p class="brand-name"><a href="index.html">Dmitry Potekhin</a></p>
+                <p class="subtitle">QA Automation & AI Systems Engineer</p>
+            </div>
+            <div class="nav-links" id="primary-navigation">
+                <a href="projects.html" aria-current="page" data-lang-en="Projects" data-lang-ru="Проекты">Projects</a>
+                <a href="projects/qa-automation.html" data-lang-en="QA Engineering" data-lang-ru="QA Engineering">QA Engineering</a>
+                <a href="notes/index.html" data-lang-en="Notes" data-lang-ru="Заметки">Notes</a>
+                <a href="index.html#experience" data-lang-en="Experience" data-lang-ru="Опыт">Experience</a>
+                <a href="books.html" data-lang-en="Books" data-lang-ru="Книги">Books</a>
+                <a href="travel.html" data-lang-en="Travel" data-lang-ru="Путешествия">Travel</a>
+                <a href="index.html#contact" data-lang-en="Contact" data-lang-ru="Contact">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="nav-toggle" class="btn-icon nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" data-aria-en="Open or close navigation" data-aria-ru="Открыть или закрыть навигацию">☰</button>
+                <button id="theme-toggle" class="btn-icon" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☀</span></button>
+                <button id="lang-toggle" class="btn-lang" type="button" aria-label="Переключить на русский"><span id="current-lang">RU</span></button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main-content" class="container">
+    <section class="pp-header" aria-labelledby="projects-title">
+        <div class="breadcrumbs"><a href="index.html" data-lang-en="Home" data-lang-ru="Главная">Home</a><span aria-hidden="true">/</span><span data-lang-en="Projects" data-lang-ru="Проекты">Projects</span></div>
+        <p class="eyebrow" data-lang-en="What I build" data-lang-ru="Что я строю">What I build</p>
+        <h1 id="projects-title" data-lang-en="Engineering Projects" data-lang-ru="Инженерные проекты">Engineering Projects</h1>
+        <p class="section-intro" data-lang-en="Public projects across QA automation, AI systems, RAG and developer tooling. Each card opens a short slide deck: overview, stack, how it works and result." data-lang-ru="Публичные проекты по QA-автоматизации, AI-системам, RAG и инструментам разработки. Каждая карточка открывает короткую презентацию: обзор, стек, как реализовано и результат.">Public projects across QA automation, AI systems, RAG and developer tooling. Each card opens a short slide deck: overview, stack, how it works and result.</p>
+        <p class="pp-count"><span data-lang-en="Projects:" data-lang-ru="Проектов:">Projects:</span> <span id="projects-count">0</span></p>
+    </section>
+
+    <section class="pp-grid" id="projects-container" aria-label="Projects" data-aria-en="Projects" data-aria-ru="Проекты"></section>
+
+    <noscript>
+        <p data-lang-en="This page renders project cards with JavaScript. Please enable it, or browse the repositories on GitHub." data-lang-ru="Страница рендерит карточки проектов через JavaScript. Включите его или посмотрите репозитории на GitHub.">This page renders project cards with JavaScript. Please enable it, or browse the repositories on GitHub.</p>
+    </noscript>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Dmitry Potekhin. <span data-lang-en="All rights reserved." data-lang-ru="Все права защищены.">All rights reserved.</span></p>
+        <div class="footer-links">
+            <a href="mailto:dvpotekhin@gmail.com">Email</a>
+            <a href="https://t.me/dmpotekhin" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://github.com/dmpotekhin" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/projects-page-data.js"></script>
+<script src="js/projects-page.js"></script>
+<script src="js/main.js?v=20261207"></script>
+</body>
+</html>

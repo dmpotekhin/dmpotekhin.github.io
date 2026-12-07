@@ -12,6 +12,14 @@
   var map = null;
   var didFit = false;
 
+  function travelLanguage() {
+    return document.documentElement.lang === 'ru' ? 'ru' : 'en';
+  }
+
+  function motionDuration(duration) {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : duration;
+  }
+
   // Build a Google-Maps-style heart marker: a pink disc with a white heart,
   // a white ring and a soft drop shadow (painted to canvas -> ImageData).
   function drawHeart(ctx, x, y, s) {
@@ -143,7 +151,7 @@
       didFit = true;
       var b = new maplibregl.LngLatBounds();
       cities.forEach(function (c) { b.extend([Number(c.lon), Number(c.lat)]); });
-      map.fitBounds(b, { padding: { top: 50, right: 50, bottom: 50, left: 340 }, maxZoom: 5, duration: 900 });
+      map.fitBounds(b, { padding: { top: 50, right: 50, bottom: 50, left: 340 }, maxZoom: 5, duration: motionDuration(900) });
     }
   }
 
@@ -210,8 +218,14 @@
     function openCountryPopup(props, lngLat) {
       var cc = props && props.ISO_A2 ? props.ISO_A2 : '';
       var list = cities.filter(function (c) { return c.cc === cc; });
+      var cityCount = '';
+      if (list.length) {
+        var russian = travelLanguage() === 'ru';
+        var unit = list.length === 1 ? (russian ? 'город' : 'city') : (russian ? (list.length < 5 ? 'города' : 'городов') : 'cities');
+        cityCount = '📍 ' + list.length + ' ' + unit;
+      }
       var html = '<div class="travel-popup"><div class="popup-city">' + (props && (props.NAME || cc)) + '</div>' +
-        '<div class="popup-country">' + (list.length ? '📍 ' + list.length + ' ' + (list.length === 1 ? 'город' : 'городов') : '') + '</div></div>';
+        '<div class="popup-country">' + cityCount + '</div></div>';
       new maplibregl.Popup().setLngLat(lngLat).setHTML(html).addTo(map);
     }
 
@@ -223,7 +237,7 @@
       // where every city renders as an individual heart.
       var cluster = map.queryRenderedFeatures(pt, { layers: ['clusters'] });
       if (cluster.length) {
-        map.easeTo({ center: cluster[0].geometry.coordinates, zoom: 6 });
+        map.easeTo({ center: cluster[0].geometry.coordinates, zoom: 6, duration: motionDuration(900) });
         return;
       }
       // 2) heart -> the exact city popup for THIS heart
@@ -245,7 +259,7 @@
     // map to the same city on click. Pure addition; does not change existing logic.
     window.travelMap = {
       flyToCity: function (lat, lon) {
-        if (map) map.flyTo({ center: [Number(lon), Number(lat)], zoom: 6.5, duration: 900 });
+        if (map) map.flyTo({ center: [Number(lon), Number(lat)], zoom: 6.5, duration: motionDuration(900) });
       }
     };
   }
@@ -266,7 +280,7 @@
     filtered.forEach(function (c) { (grouped[c.country] = grouped[c.country] || []).push(c); });
     var countries = Object.keys(grouped).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
     if (!countries.length) {
-      listEl.innerHTML = '<div class="travel-item" style="cursor:default;color:var(--travel-panel-muted)">Ничего не найдено</div>';
+      listEl.innerHTML = '<div class="travel-item travel-empty">' + (travelLanguage() === 'ru' ? 'Ничего не найдено' : 'Nothing found') + '</div>';
       return;
     }
     countries.forEach(function (country) {
@@ -275,14 +289,15 @@
       title.textContent = country + ' (' + grouped[country].length + ')';
       listEl.appendChild(title);
       grouped[country].forEach(function (c) {
-        var it = document.createElement('div');
+        var it = document.createElement('button');
+        it.type = 'button';
         it.className = 'travel-item';
         var dot = (c.media && (c.media.thumb || c.media.photo || c.media.poster)) ? '<img class="list-thumb" loading="lazy" src="' + (c.media.thumb || c.media.photo || c.media.poster) + '" alt="">' : '<span class="dot"></span>';
         it.innerHTML = dot + '<span class="name">' + c.name + '</span><span class="country">' + c.cc + '</span>';
         it.addEventListener('click', function () {
           var pt = [Number(c.lon), Number(c.lat)];
           openPopup(c, pt);
-          map.flyTo({ center: pt, zoom: 6.5, duration: 900 });
+          map.flyTo({ center: pt, zoom: 6.5, duration: motionDuration(900) });
         });
         listEl.appendChild(it);
       });
@@ -291,9 +306,7 @@
 
   function renderSidebar() {
     var elStats = document.getElementById('travel-stats');
-    if (elStats) {
-      elStats.innerHTML = '<span><b>' + cities.length + '</b> городов</span><span><b>' + Object.keys(countByCountry(cities)).length + '</b> стран</span>';
-    }
+    renderTravelStats();
     var listEl = document.getElementById('travel-list');
     var searchEl = document.getElementById('travel-search');
     if (listEl) buildList(listEl, cities, '');
@@ -307,7 +320,23 @@
     if (showCountries) showCountries.checked = true;
     if (showCities) showCities.checked = true;
     if (showCountries) showCountries.addEventListener('change', function () { toggleLayer('visited-fill', showCountries.checked); toggleLayer('visited-border', showCountries.checked); });
-    if (showCities) showCities.addEventListener('change', function () { toggleLayer('hearts', showCities.checked); });
+    if (showCities) showCities.addEventListener('change', function () {
+      toggleLayer('hearts', showCities.checked);
+      toggleLayer('clusters', showCities.checked);
+      toggleLayer('cluster-count', showCities.checked);
+    });
+    document.addEventListener('portfolio:languagechange', function () {
+      renderTravelStats();
+      if (listEl) buildList(listEl, cities, searchEl ? searchEl.value.trim().toLowerCase() : '');
+    });
+  }
+
+  function renderTravelStats() {
+    var elStats = document.getElementById('travel-stats');
+    if (!elStats) return;
+    elStats.innerHTML = travelLanguage() === 'ru'
+      ? '<span><b>' + cities.length + '</b> городов</span><span><b>' + Object.keys(countByCountry(cities)).length + '</b> стран</span>'
+      : '<span><b>' + cities.length + '</b> cities</span><span><b>' + Object.keys(countByCountry(cities)).length + '</b> countries</span>';
   }
 
   function toggleLayer(id, on) {

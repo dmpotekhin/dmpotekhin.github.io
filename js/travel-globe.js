@@ -27,11 +27,18 @@
     var loader = document.getElementById('globe-loading');
     if (loader) loader.classList.add('hidden');
     var st = document.querySelector('.globe-stats');
-    if (st) st.textContent = 'Глобус не загрузился — нет доступа к globe.gl (CDN). Проверь интернет.';
+    if (st) {
+      st.setAttribute('data-lang-en', 'The globe could not load because globe.gl is unavailable. Check your connection.');
+      st.setAttribute('data-lang-ru', 'Глобус не загрузился: globe.gl недоступен. Проверьте подключение к интернету.');
+      st.textContent = document.documentElement.lang === 'ru'
+        ? st.getAttribute('data-lang-ru')
+        : st.getAttribute('data-lang-en');
+    }
     return;
   }
 
   var cities = window.TRAVEL_CITIES || [];
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Safety net: any uncaught error during init (e.g. WebGL unavailable) must
   // never leave the loading layer stuck over a blank section.
@@ -69,7 +76,7 @@
     .htmlLng(function (d) { return d.lng; })
     .htmlAltitude(0.01)
     .htmlElement(function (d) { return flagElement(d); })
-    .htmlTransitionDuration(400)
+    .htmlTransitionDuration(reducedMotion ? 0 : 400)
 
     .onGlobeReady(function () {
       // Start over the region with the most places; auto-rotate takes it from here.
@@ -87,9 +94,9 @@
   // some globe.gl builds; never let this throw and kill the globe)
   var controls = globe.controls();
   if (controls) {
-    controls.autoRotate = true;
+    controls.autoRotate = !reducedMotion;
     controls.autoRotateSpeed = 0.55;
-    controls.enableDamping = true;
+    controls.enableDamping = !reducedMotion;
     controls.dampingFactor = 0.08;
     // Wheel must scroll the PAGE (the globe sits above the map on a scrollable
     // page), not zoom the globe. Zoom-to-a-city still works via point clicks.
@@ -111,7 +118,7 @@
   // ---- click a city: fly the camera, highlight the matching row in the list,
   //      and (if the flat map is live) glide the MapLibre map there too ----
   function flyToCity(d) {
-    globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.7 }, 1100);
+    globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.7 }, reducedMotion ? 0 : 1100);
     if (!d.isCluster) highlightCity(d);
     if (window.travelMap && window.travelMap.flyToCity) {
       window.travelMap.flyToCity(d.lat, d.lng);
@@ -137,7 +144,7 @@
     if (!best) return;
     best.classList.add('globe-highlight');
     setTimeout(function () { best.classList.remove('globe-highlight'); }, 2200);
-    best.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    best.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
   }
 
   // ---- country-flag helpers (HTML layer) ----
@@ -214,11 +221,13 @@
 
   // Build the clickable DOM marker for each flag cluster.
   function flagElement(d) {
-    var el = document.createElement('div');
+    var el = document.createElement('button');
+    el.type = 'button';
     el.className = 'globe-flag';
     el.textContent = flagEmoji(d.cc);
     el.setAttribute('data-city', d.city);
-    el.title = d.tip; // native tooltip: city + country (kept for accessibility)
+    el.setAttribute('aria-label', d.tip);
+    el.title = d.tip;
     // globe.gl 2.x has no onHtmlElementClick — bind the fly-to directly on the
     // marker so clicking a flag glides the camera to that city/cluster.
     el.addEventListener('click', function (ev) {
@@ -290,10 +299,14 @@
   function buildStats() {
     var elStats = document.querySelector('.globe-stats');
     if (elStats) {
-      elStats.innerHTML =
-        '<b>' + cities.length + '</b> городов · <b>' + Object.keys(visitedCC).length + '</b> стран';
+      var russian = document.documentElement.lang === 'ru';
+      elStats.innerHTML = russian
+        ? '<b>' + cities.length + '</b> городов · <b>' + Object.keys(visitedCC).length + '</b> стран'
+        : '<b>' + cities.length + '</b> cities · <b>' + Object.keys(visitedCC).length + '</b> countries';
     }
   }
+
+  document.addEventListener('portfolio:languagechange', buildStats);
 
   function hideLoading() {
     var loader = document.getElementById('globe-loading');
