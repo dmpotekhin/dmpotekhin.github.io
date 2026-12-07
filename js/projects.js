@@ -62,7 +62,7 @@
       dots += '<button class="carousel-dot' + (i === 0 ? ' active' : '') + '" data-index="' + i + '" aria-label="' + (i + 1) + '"></button>';
     }
     return '<div class="carousel" data-carousel data-count="' + n + '" data-base="' + esc(base) + '" data-lang="' + lang + '" tabindex="0" role="region" aria-label="' + esc(t(p.title, lang)) + '">' +
-      '<div class="carousel-frame"><img class="carousel-img" loading="lazy" src="' + src(1) + '" alt="' + esc(t(p.title, lang)) + ' — 1 / ' + n + '"></div>' +
+      '<div class="carousel-frame"><img class="carousel-img" src="' + src(1) + '" alt="' + esc(t(p.title, lang)) + ' — 1 / ' + n + '"></div>' +
       '<div class="carousel-controls">' +
         '<button class="carousel-btn carousel-prev" aria-label="' + esc(L[lang].prev) + '">‹</button>' +
         '<span class="carousel-counter">1 / ' + n + '</span>' +
@@ -80,7 +80,7 @@
     }[lang];
     var files = ['01-library', '02-reading', '03-reading-dict'];
     var imgs = files.map(function (f, i) {
-      return '<figure class="shot"><img loading="lazy" src="images/screenshots/japanese-reader/' + f + '.webp" alt="' + esc(cap[i]) + '"><figcaption>' + esc(cap[i]) + '</figcaption></figure>';
+      return '<figure class="shot"><img src="images/screenshots/japanese-reader/' + f + '.webp" alt="' + esc(cap[i]) + '"><figcaption>' + esc(cap[i]) + '</figcaption></figure>';
     }).join('');
     return '<div class="cs-row"><h4>' + esc(L[lang].screenshots) + '</h4><div class="shot-grid">' + imgs + '</div></div>';
   }
