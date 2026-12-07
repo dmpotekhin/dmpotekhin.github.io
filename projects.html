@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dmitry Potekhin - AI Engineering Projects">
+    <title>Projects - Dmitry Potekhin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) || !theme) {
+                document.documentElement.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>Dmitry Potekhin</h1>
+                    <p class="subtitle" data-lang-ru="AI-инженер" data-lang-en="AI Engineering">AI-инженер</p>
+                </div>
+                <div class="nav-controls">
+                    <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="lang-toggle" class="btn-lang" aria-label="Toggle language">
+                        <span id="current-lang">EN</span>
+                    </button>
+                    <a href="index.html" class="btn-nav" data-lang-ru="👤 Резюме" data-lang-en="👤 Resume">👤 Resume</a>
+                    <a href="ai-engineer.html" class="btn-nav" data-lang-ru="🤖 AI-инженер" data-lang-en="🤖 AI Engineer">🤖 AI Engineer</a>
+                    <a href="projects.html" class="btn-nav active" aria-current="page" data-lang-ru="🧩 Проекты" data-lang-en="🧩 Projects">🧩 Projects</a>
+                    <a href="books.html" class="btn-nav" data-lang-ru="📚 Книги" data-lang-en="📚 Books">📚 Books</a>
+                    <a href="travel.html" class="btn-nav" data-lang-ru="🗺️ Карта" data-lang-en="🗺️ Travel">🗺️ Travel</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="projects-header">
+            <h2 data-lang-ru="🧩 AI Engineering — проекты" data-lang-en="🧩 AI Engineering — Projects">🧩 AI Engineering — Projects</h2>
+            <p class="projects-intro"
+               data-lang-ru="Инженерные case studies: задача, решение, архитектура, AI-подход, качество и ограничения. Часть проектов приватна и описана на безопасном уровне."
+               data-lang-en="Engineering case studies: problem, solution, architecture, AI approach, quality and limitations. Some projects are private and described at a safe level.">Engineering case studies…</p>
+        </section>
+
+        <div id="projects-root" class="projects-root">
+            <div class="loading"><div class="spinner"></div><p data-lang-ru="Загрузка проектов…" data-lang-en="Loading projects…">Loading projects…</p></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dmitry Potekhin. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="mailto:dvpotekhin@gmail.com">Email</a>
+                <a href="https://t.me/dmpotekhin" target="_blank">Telegram</a>
+                <a href="https://github.com/dmpotekhin" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/projects-data.js"></script>
+    <script src="js/carousels-manifest.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/projects.js"></script>
+</body>
+</html>

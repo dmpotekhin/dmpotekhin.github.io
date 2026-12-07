@@ -1,0 +1,125 @@
+/* ============================================================
+   AI Engineering — Projects page (uses existing design tokens)
+   ============================================================ */
+
+/* active nav item (existing btn-nav style + emphasis) */
+.btn-nav.active {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+.btn-nav.active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+/* page intro */
+.projects-header { margin: var(--spacing-lg) 0 var(--spacing-md); }
+.projects-header h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: var(--spacing-sm); }
+.projects-intro { color: var(--text-secondary); max-width: 75ch; }
+
+.projects-root { display: flex; flex-direction: column; gap: var(--spacing-lg); padding-bottom: var(--spacing-xl); }
+
+/* project card */
+.project-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.project-card:hover { box-shadow: 0 10px 28px var(--shadow-hover); }
+
+.project-head { margin-bottom: var(--spacing-sm); }
+.project-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: var(--spacing-sm); }
+
+.featured-badge, .vis-badge, .status-badge {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+  padding: 0.18rem 0.55rem; border-radius: 999px; white-space: nowrap;
+  border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-tertiary);
+}
+.featured-badge { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+.vis-public { background: rgba(25,135,84,0.15); color: var(--success); border-color: var(--success); }
+.vis-private { background: rgba(220,53,69,0.12); color: var(--danger); border-color: var(--danger); }
+.vis-private-components { background: rgba(255,193,7,0.15); color: #b8860b; border-color: var(--warning); }
+html.dark-theme .vis-private-components, body.dark-theme .vis-private-components { color: var(--warning); }
+
+.project-title { font-size: clamp(1.25rem, 2.4vw, 1.7rem); margin-bottom: 0.15rem; }
+.project-subtitle { color: var(--text-secondary); font-size: 0.98rem; margin-bottom: 0.25rem; }
+.project-category { color: var(--accent-primary); font-size: 0.85rem; font-weight: 600; }
+.project-short { margin: var(--spacing-sm) 0 var(--spacing-md); font-size: 1.02rem; }
+
+/* carousel label + wrapper */
+.carousel-wrap { margin: var(--spacing-md) 0 var(--spacing-lg); }
+.carousel-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 0.55rem; }
+
+/* single-image carousel viewer */
+.carousel { position: relative; max-width: 520px; margin: 0 auto; }
+.carousel:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; border-radius: var(--radius-md); }
+.carousel-frame {
+  border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 4 / 5;
+  background: var(--bg-tertiary); border: 1px solid var(--border-color);
+}
+.carousel-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.7rem; }
+.carousel-btn {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; cursor: pointer;
+  font-size: 1.5rem; line-height: 1; border: 1px solid var(--border-color);
+  background: var(--bg-secondary); color: var(--text-primary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.carousel-btn:hover { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+.carousel-counter { font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); min-width: 4ch; text-align: center; }
+.carousel-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+.carousel-dot {
+  width: 9px; height: 9px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--border-color); padding: 0;
+}
+.carousel-dot.active { background: var(--accent-primary); }
+
+/* real screenshots gallery */
+.shot-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+.shot { margin: 0; }
+.shot img { width: 100%; display: block; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+.shot figcaption { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.35rem; line-height: 1.35; }
+
+.carousel-placeholder {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 180px; margin: var(--spacing-md) 0;
+  border: 1px dashed var(--border-color); border-radius: var(--radius-md);
+  color: var(--text-secondary); background: var(--bg-tertiary);
+}
+
+/* case study (collapsible) */
+.project-case { margin-top: var(--spacing-sm); }
+.project-case > summary {
+  cursor: pointer; font-weight: 600; color: var(--accent-primary);
+  padding: 0.4rem 0; list-style: none; user-select: none;
+}
+.project-case > summary::-webkit-details-marker { display: none; }
+.project-case[open] > summary { margin-bottom: var(--spacing-sm); }
+.cs-grid { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.cs-row h4 {
+  font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--text-secondary); margin-bottom: 0.25rem;
+}
+.cs-body p { color: var(--text-primary); }
+.cs-list { padding-left: 1.1rem; }
+.cs-list li { margin: 0.15rem 0; }
+.tech-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tech-chip {
+  font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-tertiary);
+}
+.muted { color: var(--text-secondary); }
+
+@media (max-width: 560px) {
+  .project-card { padding: var(--spacing-md); }
+  .carousel { max-width: 100%; }
+  .carousel-btn { width: 2.9rem; height: 2.9rem; }
+}
+@media (max-width: 720px) {
+  .shot-grid { grid-template-columns: 1fr; }
+}

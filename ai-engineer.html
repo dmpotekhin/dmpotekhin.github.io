@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dmitry Potekhin — AI Engineering">
+    <title>AI Engineer - Dmitry Potekhin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ai-engineer.css">
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) || !theme) {
+                document.documentElement.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>Dmitry Potekhin</h1>
+                    <p class="subtitle" data-lang-ru="AI-инженер" data-lang-en="AI Engineering">AI-инженер</p>
+                </div>
+                <div class="nav-controls">
+                    <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="lang-toggle" class="btn-lang" aria-label="Toggle language">
+                        <span id="current-lang">EN</span>
+                    </button>
+                    <a href="index.html" class="btn-nav" data-lang-ru="👤 Резюме" data-lang-en="👤 Resume">👤 Resume</a>
+                    <a href="ai-engineer.html" class="btn-nav active" aria-current="page" data-lang-ru="🤖 AI-инженер" data-lang-en="🤖 AI Engineer">🤖 AI Engineer</a>
+                    <a href="projects.html" class="btn-nav" data-lang-ru="🧩 Проекты" data-lang-en="🧩 Projects">🧩 Projects</a>
+                    <a href="books.html" class="btn-nav" data-lang-ru="📚 Книги" data-lang-en="📚 Books">📚 Books</a>
+                    <a href="travel.html" class="btn-nav" data-lang-ru="🗺️ Карта" data-lang-en="🗺️ Travel">🗺️ Travel</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="ai-hero">
+            <h2>AI Engineering</h2>
+            <p class="ai-hero-sub"
+               data-lang-ru="От автоматизации тестирования к проектированию AI-систем"
+               data-lang-en="From QA Automation to AI Systems Engineering">От автоматизации тестирования к проектированию AI-систем</p>
+            <p class="ai-hero-desc"
+               data-lang-ru="Я создаю приложения на основе AI, интеллектуальных агентов и инженерную инфраструктуру — объединяя разработку ПО, автоматизацию тестирования, системы извлечения знаний и агентные workflow."
+               data-lang-en="I build AI-powered applications, intelligent agents and engineering infrastructure — combining software engineering, test automation, retrieval systems and agentic workflows.">Я создаю приложения на основе AI…</p>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="ai-section">
+            <h3 data-lang-ru="Путь" data-lang-en="Professional journey">Path</h3>
+            <ol class="journey">
+                <li>
+                    <h4 data-lang-ru="1. Автоматизация тестирования" data-lang-en="1. QA Automation Engineering">1. QA Automation</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: надёжная автоматизация тестирования в финтехе." data-lang-en="Practical task: reliable test automation in fintech.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: промышленные тест-фреймворки (Java), CI." data-lang-en="Project: production test frameworks (Java), CI.">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: инженерная дисциплина, тестируемость, детерминизм." data-lang-en="Competences: engineering discipline, testability, determinism.">Competences…</p>
+                </li>
+                <li>
+                    <h4 data-lang-ru="2. Разработка с помощью AI" data-lang-en="2. AI-assisted Development">2. AI-assisted Dev</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: ускорение разработки без потери качества." data-lang-en="Practical task: faster development without losing quality.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: рабочие процессы с coding-агентами под ручным ревью." data-lang-en="Project: workflows with coding agents under manual review.">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: декомпозиция, ревью, контроль изменений." data-lang-en="Competences: decomposition, review, change control.">Competences…</p>
+                </li>
+                <li>
+                    <h4 data-lang-ru="3. Персональные AI-агенты" data-lang-en="3. Personal AI Agents">3. Personal Agents</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: ассистенты под конкретные личные задачи." data-lang-en="Practical task: assistants for specific personal tasks.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: профили агентов (японский, путешествия, разработка)." data-lang-en="Project: agent profiles (Japanese, travel, development).">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: persona, инструменты, память агента." data-lang-en="Competences: persona, tools, agent memory.">Competences…</p>
+                </li>
+                <li>
+                    <h4 data-lang-ru="4. RAG и системы знаний" data-lang-en="4. RAG & Knowledge Systems">4. RAG & Knowledge</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: ответы с опорой на источники, а не свободная генерация." data-lang-en="Practical task: grounded answers instead of free generation.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: ChromaDB + эмбеддинги для учебной базы японского." data-lang-en="Project: ChromaDB + embeddings for a Japanese study base.">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: извлечение, чанкинг, качество контекста." data-lang-en="Competences: retrieval, chunking, context quality.">Competences…</p>
+                </li>
+                <li>
+                    <h4 data-lang-ru="5. Приложения на основе AI" data-lang-en="5. AI-powered Applications">5. AI Applications</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: довести AI-функцию до рабочего продукта." data-lang-en="Practical task: take an AI feature to a working product.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: Japanese Reader, RAG Assistant, боты." data-lang-en="Project: Japanese Reader, RAG Assistant, bots.">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: фронтенд, API, интеграция моделей." data-lang-en="Competences: frontend, API, model integration.">Competences…</p>
+                </li>
+                <li>
+                    <h4 data-lang-ru="6. Оркестрация агентов" data-lang-en="6. Agent Orchestration">6. Agent Orchestration</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: управлять несколькими агентами и их правами." data-lang-en="Practical task: coordinate multiple agents and their permissions.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: AI Command Center (приватный)." data-lang-en="Project: AI Command Center (private).">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: реестр агентов, governance, согласования, наблюдаемость." data-lang-en="Competences: agent registry, governance, approvals, observability.">Competences…</p>
+                </li>
+                <li>
+                    <h4 data-lang-ru="7. Локальная AI-инфраструктура" data-lang-en="7. Local AI Infrastructure">7. Local AI Infra</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: локальный инференс с контролем ресурсов и приватностью." data-lang-en="Practical task: local inference with resource control and privacy.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: Local AI Hub (llama.cpp router), локальный studio изображений." data-lang-en="Project: Local AI Hub (llama.cpp router), local image studio.">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: маршрутизация моделей, VRAM, изоляция, безопасность." data-lang-en="Competences: model routing, VRAM, isolation, security.">Competences…</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- DOMAINS -->
+        <section class="ai-section">
+            <h3 data-lang-ru="Инженерные направления" data-lang-en="Engineering domains">Domains</h3>
+            <div class="domains">
+                <div class="domain">
+                    <h4>LLM Engineering</h4>
+                    <ul><li>LLM Integrations</li><li>Prompt Engineering</li><li>Structured Outputs</li><li>Context Engineering</li><li>Model Providers</li></ul>
+                </div>
+                <div class="domain">
+                    <h4>RAG &amp; Knowledge Systems</h4>
+                    <ul><li>Embeddings</li><li>Vector Databases</li><li>ChromaDB</li><li>Document Processing</li><li>Retrieval Pipelines</li><li>Knowledge Bases</li></ul>
+                </div>
+                <div class="domain">
+                    <h4>AI Agents</h4>
+                    <ul><li>Agent Profiles</li><li>Tool Calling</li><li>MCP</li><li>Agent Memory</li><li>Agent Workflows</li><li>Permissions and Controls</li></ul>
+                </div>
+                <div class="domain">
+                    <h4>AI Application Engineering</h4>
+                    <ul><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>React</li><li>API Integration</li><li>Backend Architecture</li></ul>
+                </div>
+                <div class="domain">
+                    <h4>AI Infrastructure</h4>
+                    <ul><li>Local LLM Inference</li><li>Model Routing</li><li>llama.cpp</li><li>ROCm</li><li>Resource Management</li><li>Hardware Optimization</li></ul>
+                </div>
+                <div class="domain">
+                    <h4>AI Quality Engineering</h4>
+                    <ul><li>AI Output Validation</li><li>Evaluation</li><li>Regression Testing</li><li>Reliability</li><li>Observability</li><li>Deterministic Controls</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRINCIPLES -->
+        <section class="ai-section">
+            <h3 data-lang-ru="Как я подхожу к AI-инженерии" data-lang-en="How I Approach AI Engineering">Principles</h3>
+            <ol class="principles">
+                <li><strong data-lang-ru="AI — компонент, а не вся система." data-lang-en="AI is a component, not the entire system.">AI is a component.</strong>
+                    <span data-lang-ru="Критичные операции остаются на детерминированной логике; модель — один из слоёв." data-lang-en="Critical operations stay deterministic; the model is one layer."></span></li>
+                <li><strong data-lang-ru="Детерминизм управляет критичными операциями." data-lang-en="Deterministic logic controls critical operations.">Deterministic control.</strong>
+                    <span data-lang-ru="Там, где цена ошибки высока, решение принимает код, а не генерация." data-lang-en="Where errors are costly, code decides, not generation."></span></li>
+                <li><strong data-lang-ru="Качество извлечения не менее важно, чем генерация." data-lang-en="Retrieval quality matters as much as generation.">Retrieval quality.</strong>
+                    <span data-lang-ru="Хороший ответ начинается с релевантного контекста; мусор в базе — мусор в ответе." data-lang-en="A good answer starts with relevant context; garbage in, garbage out."></span></li>
+                <li><strong data-lang-ru="Права и доступ агентов — явные." data-lang-en="Agent permissions and tool access must be explicit.">Explicit permissions.</strong>
+                    <span data-lang-ru="Инструменты и скоупы определяются заранее, а не выдаются неявно." data-lang-en="Tools and scopes are defined up front, not granted implicitly."></span></li>
+                <li><strong data-lang-ru="Вывод AI нуждается в проверке." data-lang-en="AI output needs validation and evaluation.">Validate output.</strong>
+                    <span data-lang-ru="Ответы проверяются: структура, факты, регрессии." data-lang-en="Output is checked: structure, facts, regressions."></span></li>
+                <li><strong data-lang-ru="Воспроизводимость и наблюдаемость важны." data-lang-en="Reproducibility and observability matter.">Reproducibility.</strong>
+                    <span data-lang-ru="Прогон должен быть воспроизводим, а поведение — наблюдаемым." data-lang-en="A run should be reproducible and its behaviour observable."></span></li>
+                <li><strong data-lang-ru="Приватность и локальное исполнение — архитектурные решения." data-lang-en="Privacy and local execution are architectural decisions.">Privacy by design.</strong>
+                    <span data-lang-ru="Данные остаются на машине там, где это возможно." data-lang-en="Data stays on the machine where possible."></span></li>
+                <li><strong data-lang-ru="Ограничения документируются честно." data-lang-en="Limitations must be documented honestly.">Honest limits.</strong>
+                    <span data-lang-ru="Что не сделано — написано прямо, без завышенных обещаний." data-lang-en="What is not done is stated plainly, without inflated claims."></span></li>
+            </ol>
+        </section>
+
+        <!-- AI-ASSISTED DEVELOPMENT -->
+        <section class="ai-section">
+            <h3 data-lang-ru="Разработка с помощью AI" data-lang-en="AI-assisted Development">AI-assisted Dev</h3>
+            <div class="three-col">
+                <div class="col">
+                    <h4 data-lang-ru="Инженерные решения" data-lang-en="Engineering decisions">Engineering decisions</h4>
+                    <p data-lang-ru="Архитектура, декомпозиция, выбор подходов и критерии приёмки — за мной." data-lang-en="Architecture, decomposition, approach selection and acceptance criteria — mine.">Mine…</p>
+                </div>
+                <div class="col">
+                    <h4 data-lang-ru="Реализация с AI" data-lang-en="AI-assisted implementation">AI-assisted implementation</h4>
+                    <p data-lang-ru="Кодинг-агенты пишут значительную часть кода по плану и под диктовку структуры." data-lang-en="Coding agents write much of the code per the plan and structure.">Agents…</p>
+                </div>
+                <div class="col">
+                    <h4 data-lang-ru="Ревью и проверка человеком" data-lang-en="Human review and verification">Human review</h4>
+                    <p data-lang-ru="Каждое изменение проверяется вручную и реальным запуском до приёмки." data-lang-en="Every change is reviewed manually and verified by real runs before acceptance.">Review…</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED -->
+        <section class="ai-section">
+            <h3 data-lang-ru="Избранные проекты" data-lang-en="Featured projects">Featured</h3>
+            <div class="featured-links">
+                <a href="projects.html#project-japanese-learning-system" class="featured-card">
+                    <strong>Japanese Learning AI System</strong>
+                    <span data-lang-ru="Агент + RAG-база знаний + программа обучения" data-lang-en="Agent + RAG knowledge base + study roadmap">Agent + RAG…</span>
+                </a>
+                <a href="projects.html#project-japanese-reader" class="featured-card">
+                    <strong>Japanese Reader</strong>
+                    <span data-lang-ru="Приложение для практики чтения на японском" data-lang-en="App for Japanese reading practice">Reader</span>
+                </a>
+                <a href="projects.html#project-ai-command-center" class="featured-card">
+                    <strong>AI Command Center</strong>
+                    <span data-lang-ru="Оркестрация и управление агентами (приватный)" data-lang-en="Agent orchestration and governance (private)">Orchestration</span>
+                </a>
+            </div>
+            <p class="ai-more"><a href="projects.html" data-lang-ru="Все проекты →" data-lang-en="All projects →">All projects →</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dmitry Potekhin. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="mailto:dvpotekhin@gmail.com">Email</a>
+                <a href="https://t.me/dmpotekhin" target="_blank">Telegram</a>
+                <a href="https://github.com/dmpotekhin" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

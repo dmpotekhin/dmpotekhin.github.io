@@ -1,0 +1,87 @@
+/* ============================================================
+   AI Engineer page (uses existing design tokens)
+   ============================================================ */
+.ai-hero {
+  padding: var(--spacing-xl) 0 var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-lg);
+}
+.ai-hero h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin-bottom: var(--spacing-sm); }
+.ai-hero-sub { font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: var(--accent-primary); font-weight: 600; margin-bottom: var(--spacing-md); }
+.ai-hero-desc { font-size: 1.08rem; color: var(--text-secondary); max-width: 75ch; }
+
+.ai-section { margin: var(--spacing-xl) 0; }
+.ai-section h3 {
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--accent-primary);
+  display: inline-block;
+}
+.ai-section h4 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+
+/* journey */
+.journey { list-style: none; padding: 0; display: grid; gap: var(--spacing-md); }
+.journey li {
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md); padding: var(--spacing-md);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.journey li h4 { color: var(--accent-primary); }
+.journey p { font-size: 0.95rem; color: var(--text-secondary); margin: 0.15rem 0; }
+.journey .j-comp { color: var(--text-tertiary); font-size: 0.9rem; }
+
+/* domains grid */
+.domains { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--spacing-md); }
+.domain {
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: var(--spacing-md);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.domain h4 { color: var(--accent-primary); margin-bottom: var(--spacing-sm); }
+.domain ul { list-style: none; padding: 0; }
+.domain li {
+  font-size: 0.92rem; color: var(--text-tertiary);
+  padding: 0.12rem 0 0.12rem 1.1rem; position: relative;
+}
+.domain li::before { content: "▸"; position: absolute; left: 0; color: var(--accent-primary); }
+
+/* principles */
+.principles { list-style: none; padding: 0; display: grid; gap: var(--spacing-md); }
+.principles li {
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: var(--spacing-md);
+}
+.principles li strong { display: block; font-size: 1.02rem; margin-bottom: 0.2rem; }
+.principles li span { color: var(--text-secondary); font-size: 0.95rem; }
+
+/* three columns */
+.three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--spacing-md); }
+.three-col .col {
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: var(--spacing-md);
+}
+.three-col .col h4 { color: var(--accent-primary); margin-bottom: var(--spacing-sm); }
+.three-col .col p { color: var(--text-secondary); font-size: 0.95rem; }
+
+/* featured cards */
+.featured-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-md); }
+.featured-card {
+  display: flex; flex-direction: column; gap: 0.3rem;
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: var(--spacing-md);
+  text-decoration: none; color: var(--text-primary);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.featured-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px var(--shadow-hover); border-color: var(--accent-primary); }
+.featured-card strong { color: var(--accent-primary); }
+.featured-card span { color: var(--text-secondary); font-size: 0.92rem; }
+.ai-more { margin-top: var(--spacing-md); }
+.ai-more a { color: var(--accent-primary); font-weight: 600; text-decoration: none; }
+.ai-more a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .ai-hero { padding: var(--spacing-lg) 0; }
+  .domains, .featured-links, .three-col { grid-template-columns: 1fr; }
+}

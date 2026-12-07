@@ -149,6 +149,7 @@ header {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
+    flex-wrap: wrap;
 }
 
 /* ========================================
@@ -1014,4 +1015,16 @@ footer p {
     .section {
         page-break-inside: avoid;
     }
+}
+
+/* active nav item (shared across pages) */
+.btn-nav.active {
+    background: var(--accent-primary);
+    color: #fff;
+    border-color: var(--accent-primary);
+}
+.btn-nav.active:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #fff;
 }
