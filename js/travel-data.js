@@ -59,6 +59,7 @@ window.TRAVEL_CITIES = [
   {name:"Гуниб", country:"Россия", cc:"RU", lat:42.38702, lon:46.96466},
   {name:"Гюмри", country:"Армения", cc:"AM", lat:40.78521, lon:43.84161},
   {name:"Далат", country:"Вьетнам", cc:"VN", lat:11.94024, lon:108.43758},
+  {name:"Дананг", country:"Вьетнам", cc:"VN", lat:16.05441, lon:108.20217},
   {name:"Дели", country:"Индия", cc:"IN", lat:28.63280, lon:77.21977},
   {name:"Дербент", country:"Россия", cc:"RU", lat:42.05786, lon:48.28876},
   {name:"Джайпур", country:"Индия", cc:"IN", lat:26.91546, lon:75.81898},
@@ -104,6 +105,7 @@ window.TRAVEL_CITIES = [
   {name:"Киото", country:"Япония", cc:"JP", lat:35.01158, lon:135.76814},
   {name:"Кировск", country:"Россия", cc:"RU", lat:67.61560, lon:33.66510},
   {name:"Кисловодск", country:"Россия", cc:"RU", lat:43.90553, lon:42.71573},
+  {name:"Коломбо", country:"Шри-Ланка", cc:"LK", lat:6.92708, lon:79.86124},
   {name:"Колонья", country:"Уругвай", cc:"UY", lat:-34.46986, lon:-57.84337},
   {name:"Констанс", country:"Германия", cc:"DE", lat:47.65922, lon:9.17507},
   {name:"Конья", country:"Турция", cc:"TR", lat:37.87273, lon:32.49244},
@@ -259,6 +261,4 @@ window.TRAVEL_CITIES = [
   {name:"Южно-Сахалинск", country:"Россия", cc:"RU", lat:46.95743, lon:142.72744},
   {name:"Янгон", country:"Мьянма", cc:"MM", lat:16.79671, lon:96.16099},
   {name:"Янтай", country:"Китай", cc:"CN", lat:37.46193, lon:121.44253},
-  {name:"Коломбо", country:"Шри-Ланка", cc:"LK", lat:6.92708, lon:79.86124},
-  {name:"Дананг", country:"Вьетнам", cc:"VN", lat:16.05441, lon:108.20217},
 ];
