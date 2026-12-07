@@ -1,123 +1,103 @@
 <!DOCTYPE html>
-<html lang="en"
-      data-title-en="Travel Map — Dmitry Potekhin"
-      data-title-ru="Карта путешествий — Дмитрий Потехин"
-      data-description-en="Dmitry Potekhin's interactive travel map and 3D globe of visited cities and countries."
-      data-description-ru="Интерактивная карта и 3D-глобус городов и стран, посещённых Дмитрием Потехиным.">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dmitry Potekhin's interactive travel map and 3D globe of visited cities and countries.">
-    <meta name="theme-color" content="#070B14">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Travel Map — Dmitry Potekhin">
-    <meta property="og:description" content="Visited cities and countries on an interactive map and 3D globe.">
-    <meta property="og:url" content="https://dmpotekhin.github.io/travel.html">
-    <meta property="og:image" content="https://dmpotekhin.github.io/images/dmitry-potekhin-profile.jpg">
-    <meta property="og:locale" content="en_US">
-    <link rel="canonical" href="https://dmpotekhin.github.io/travel.html">
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <title>Travel Map — Dmitry Potekhin</title>
+    <meta name="description" content="Dmitry Potekhin - Travel Map (visited cities and countries)">
+    <title>Travel Map - Dmitry Potekhin</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/travel.css?v=20260905a">
-    <link rel="stylesheet" href="css/portfolio.css">
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
     <script>
         (function() {
-            var theme = null;
-            try { theme = localStorage.getItem('theme'); } catch (error) {}
-            if (theme !== 'light') document.documentElement.classList.add('dark-theme');
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches) || !theme) {
+                document.documentElement.classList.add('dark-theme');
+            }
         })();
     </script>
 </head>
 <body>
-<a class="skip-link" href="#main-content" data-lang-en="Skip to main content" data-lang-ru="Перейти к основному содержанию">Skip to main content</a>
-<header>
-    <nav class="navbar" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-ru="Основная навигация">
-        <div class="container">
-            <div class="nav-brand">
-                <p class="brand-name"><a href="index.html">Dmitry Potekhin</a></p>
-                <p class="subtitle">QA Automation & AI Systems Engineer</p>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>Dmitry Potekhin</h1>
+                    <p class="subtitle" data-lang-ru="Карта путешествий" data-lang-en="Travel Map">Карта путешествий</p>
+                </div>
+                <div class="nav-controls">
+                    <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="lang-toggle" class="btn-lang" aria-label="Toggle language">
+                        <span id="current-lang">EN</span>
+                    </button>
+                    <a href="index.html" class="btn-nav" data-lang-ru="👤 Резюме" data-lang-en="👤 Resume">👤 Resume</a>
+                    <a href="books.html" class="btn-nav" data-lang-ru="📚 Книги" data-lang-en="📚 Books">📚 Books</a>
+                </div>
             </div>
-            <div class="nav-links" id="primary-navigation">
-                <a href="projects.html" data-lang-en="Projects" data-lang-ru="Проекты">Projects</a>
-                <a href="projects/qa-automation.html" data-lang-en="QA Engineering" data-lang-ru="QA Engineering">QA Engineering</a>
-                <a href="notes/index.html" data-lang-en="Notes" data-lang-ru="Заметки">Notes</a>
-                <a href="index.html#experience" data-lang-en="Experience" data-lang-ru="Опыт">Experience</a>
-                <a href="books.html" data-lang-en="Books" data-lang-ru="Книги">Books</a>
-                <a href="travel.html" aria-current="page" data-lang-en="Travel" data-lang-ru="Путешествия">Travel</a>
-                <a href="index.html#contact" data-lang-en="Contact" data-lang-ru="Контакты">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="travel-main">
+
+        <!-- 3D globe (top) -->
+        <section class="travel-globe-section" id="globe-section">
+            <div id="globe" aria-label="3D globe of visited places"></div>
+            <div class="globe-ui">
+                <div class="globe-title" data-lang-ru="🌍 Мои путешествия в 3D" data-lang-en="🌍 My travels in 3D">🌍 Мои путешествия в 3D</div>
+                <div class="globe-stats"></div>
             </div>
-            <div class="nav-controls">
-                <button id="nav-toggle" class="btn-icon nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" data-aria-en="Open or close navigation" data-aria-ru="Открыть или закрыть навигацию">☰</button>
-                <button id="theme-toggle" class="btn-icon" type="button" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☀</span></button>
-                <button id="lang-toggle" class="btn-lang" type="button" aria-label="Переключить на русский"><span id="current-lang">RU</span></button>
+            <div class="globe-legend">
+                <span class="key"><span class="g-dot"></span><span data-lang-ru="Города" data-lang-en="Cities">Города</span></span>
+                <span class="key"><span class="g-poly"></span><span data-lang-ru="Посещённые страны" data-lang-en="Visited countries">Посещённые страны</span></span>
+                <span class="g-hint" data-lang-ru="Кликните по точке, чтобы приблизить" data-lang-en="Click a point to zoom in">Кликните по точке, чтобы приблизить</span>
             </div>
-        </div>
-    </nav>
-</header>
+            <div id="globe-loading">
+                <div class="spinner"></div>
+                <span data-lang-ru="Загрузка глобуса…" data-lang-en="Loading globe…">Загрузка глобуса…</span>
+            </div>
+        </section>
 
-<main id="main-content" class="travel-main">
-    <section class="travel-globe-section" id="globe-section" aria-labelledby="globe-title">
-        <div id="globe" role="group" aria-label="Interactive 3D globe of visited places" data-aria-en="Interactive 3D globe of visited places" data-aria-ru="Интерактивный 3D-глобус посещённых мест" aria-describedby="globe-instructions"></div>
-        <div class="globe-ui">
-            <h1 class="globe-title" id="globe-title" data-lang-ru="Мои путешествия в 3D" data-lang-en="My Travels in 3D">My Travels in 3D</h1>
-            <div class="globe-stats"></div>
-        </div>
-        <div class="globe-legend">
-            <span class="key"><span class="g-dot" aria-hidden="true"></span><span data-lang-ru="Города" data-lang-en="Cities">Cities</span></span>
-            <span class="key"><span class="g-poly" aria-hidden="true"></span><span data-lang-ru="Посещённые страны" data-lang-en="Visited countries">Visited countries</span></span>
-            <span class="g-hint" id="globe-instructions" data-lang-ru="Выберите флаг, чтобы приблизить город" data-lang-en="Select a flag to zoom to a city">Select a flag to zoom to a city</span>
-        </div>
-        <div id="globe-loading" role="status">
-            <div class="spinner" aria-hidden="true"></div>
-            <span data-lang-ru="Загрузка глобуса…" data-lang-en="Loading globe…">Loading globe…</span>
-        </div>
-    </section>
+        <!-- Flat map block (below the globe, unchanged) -->
+        <section class="travel-map-section">
+            <div class="travel-layout">
+                <!-- Sidebar -->
+                <aside class="travel-panel">
+                    <div class="travel-header">
+                        <h2 data-lang-ru="🗺️ Мои путешествия" data-lang-en="🗺️ My Travels">🗺️ Мои путешествия</h2>
+                        <div class="travel-stats" id="travel-stats"></div>
+                    </div>
+                    <div class="travel-controls">
+                        <input type="text" id="travel-search" data-placeholder-ru="Поиск: город или страна..." data-placeholder-en="Search: city or country..." placeholder="Поиск: город или страна...">
+                    </div>
+                    <div class="travel-filters">
+                        <label for="filter-countries"><input type="checkbox" id="filter-countries" checked> Страны</label>
+                        <label for="filter-cities"><input type="checkbox" id="filter-cities" checked> Города</label>
+                    </div>
+                    <div class="travel-list" id="travel-list"></div>
+                    <div class="travel-legend">
+                        <span class="key"><span class="dot" style="background:#e0245e"></span> Посещено</span>
+                    </div>
+                    <div class="travel-note">
+                        <span data-lang-ru="Сердечки — города, где я был. Розовым выделены посещённые страны." data-lang-en="Hearts mark the cities I have visited. Visited countries are highlighted.">Сердечки — города, где я был. Розовым выделены посещённые страны.</span>
+                    </div>
+                </aside>
 
-    <section class="travel-map-section" aria-labelledby="travel-map-title">
-        <div class="travel-layout">
-            <aside class="travel-panel" aria-label="Travel places and filters" data-aria-en="Travel places and filters" data-aria-ru="Места и фильтры путешествий">
-                <div class="travel-header">
-                    <h2 id="travel-map-title" data-lang-ru="Мои путешествия" data-lang-en="My Travels">My Travels</h2>
-                    <div class="travel-stats" id="travel-stats"></div>
-                </div>
-                <div class="travel-controls">
-                    <label class="sr-only" for="travel-search" data-lang-en="Search by city or country" data-lang-ru="Поиск по городу или стране">Search by city or country</label>
-                    <input type="search" id="travel-search" data-placeholder-ru="Поиск: город или страна..." data-placeholder-en="Search: city or country..." placeholder="Search: city or country..." autocomplete="off">
-                </div>
-                <fieldset class="travel-filters">
-                    <legend class="sr-only" data-lang-en="Map layers" data-lang-ru="Слои карты">Map layers</legend>
-                    <label for="filter-countries"><input type="checkbox" id="filter-countries" checked> <span data-lang-en="Countries" data-lang-ru="Страны">Countries</span></label>
-                    <label for="filter-cities"><input type="checkbox" id="filter-cities" checked> <span data-lang-en="Cities" data-lang-ru="Города">Cities</span></label>
-                </fieldset>
-                <div class="travel-list" id="travel-list" aria-label="Visited cities" data-aria-en="Visited cities" data-aria-ru="Посещённые города"></div>
-                <div class="travel-legend">
-                    <span class="key"><span class="dot" style="background:#e0245e" aria-hidden="true"></span><span data-lang-en="Visited" data-lang-ru="Посещено">Visited</span></span>
-                </div>
-                <div class="travel-note">
-                    <span data-lang-ru="Сердечки — города, где я был. Розовым выделены посещённые страны." data-lang-en="Hearts mark the cities I have visited. Visited countries are highlighted.">Hearts mark the cities I have visited. Visited countries are highlighted.</span>
-                </div>
-            </aside>
+                <!-- Map -->
+                <div id="map"></div>
+            </div>
+        </section>
+    </main>
 
-            <div id="map" role="region" aria-label="Interactive map of visited cities and countries" data-aria-en="Interactive map of visited cities and countries" data-aria-ru="Интерактивная карта посещённых городов и стран"></div>
-        </div>
-    </section>
-</main>
-
-<footer>
-    <div class="container">
-        <p>© 2026 Dmitry Potekhin. <span data-lang-en="All rights reserved." data-lang-ru="Все права защищены.">All rights reserved.</span></p>
-        <div class="footer-links"><a href="index.html#contact" data-lang-en="Contact" data-lang-ru="Контакты">Contact</a><a href="https://github.com/dmpotekhin" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-    </div>
-</footer>
-
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/globe.gl"></script>
-<script src="js/main.js?v=20261207"></script>
-<script src="js/travel-data.js?v=20260903d"></script>
-<script src="js/travel-media.js?v=20260903d"></script>
-<script src="js/travel.js?v=20260905b"></script>
-<script src="js/travel-globe.js?v=20260905e"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/globe.gl"></script>
+    <script src="js/main.js"></script>
+    <script src="js/travel-data.js?v=20260903d"></script>
+    <script src="js/travel-media.js?v=20260903d"></script>
+    <script src="js/travel.js?v=20260905b"></script>
+    <script src="js/travel-globe.js?v=20260905e"></script>
 </body>
 </html>
