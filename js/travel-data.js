@@ -1,4 +1,4 @@
-// Auto-generated: visited cities travel data (258 cities / 50 countries)
+// Auto-generated: visited cities travel data (260 cities / 51 countries)
 // Source: города.xlsx -> Nominatim geocoding. Do not edit by hand; edit города.xlsx then re-run.
 window.TRAVEL_CITIES = [
   {name:"Агинское", country:"Россия", cc:"RU", lat:51.10576, lon:114.54080},
@@ -216,7 +216,7 @@ window.TRAVEL_CITIES = [
   {name:"Тянцзинь", country:"Китай", cc:"CN", lat:39.30326, lon:117.41636},
   {name:"Улан-Батор", country:"Монголия", cc:"MN", lat:47.91847, lon:106.91770},
   {name:"Улан-удэ", country:"Россия", cc:"RU", lat:51.83578, lon:107.58391},
-  {name:"Уолфин Вальвес", country:"Намибия", cc:"NA", lat:-22.95576, lon:14.50711},
+  {name:"Уолфиш Вальвес", country:"Намибия", cc:"NA", lat:-22.95576, lon:14.50711},
   {name:"Ургенч", country:"Узбекистан", cc:"UZ", lat:41.55179, lon:60.63128},
   {name:"Уюни", country:"Боливия", cc:"BO", lat:-20.20426, lon:-67.51500},
   {name:"Фетхия", country:"Турция", cc:"TR", lat:36.62212, lon:29.11534},
@@ -259,4 +259,6 @@ window.TRAVEL_CITIES = [
   {name:"Южно-Сахалинск", country:"Россия", cc:"RU", lat:46.95743, lon:142.72744},
   {name:"Янгон", country:"Мьянма", cc:"MM", lat:16.79671, lon:96.16099},
   {name:"Янтай", country:"Китай", cc:"CN", lat:37.46193, lon:121.44253},
+  {name:"Коломбо", country:"Шри-Ланка", cc:"LK", lat:6.92708, lon:79.86124},
+  {name:"Дананг", country:"Вьетнам", cc:"VN", lat:16.05441, lon:108.20217},
 ];
