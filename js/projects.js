@@ -28,6 +28,8 @@
       contribution: 'My contribution', status: 'Status', details: 'Case study',
       carouselSoon: 'Visual carousel in preparation', prev: 'Previous slide', next: 'Next slide',
       carouselLabel: 'Visual case study', screenshots: 'Real screenshots',
+      slide: 'Slide', zoom: 'Enlarge', enlarge: 'Enlarge architecture diagram',
+      close: 'Close enlarged diagram', dialogLabel: 'AICC architecture diagram',
       visPublic: 'Public', visPrivate: 'Private', visMixed: 'Private components',
       featured: 'Featured', noProjects: 'No projects yet.'
     },
@@ -38,6 +40,8 @@
       contribution: 'Мой вклад', status: 'Статус', details: 'Разбор проекта',
       carouselSoon: 'Визуальная карусель в подготовке', prev: 'Предыдущий слайд', next: 'Следующий слайд',
       carouselLabel: 'Визуальный разбор', screenshots: 'Реальные скриншоты',
+      slide: 'Слайд', zoom: 'Увеличить', enlarge: 'Увеличить архитектурную схему',
+      close: 'Закрыть увеличенную схему', dialogLabel: 'Архитектурная схема AICC',
       visPublic: 'Публичный', visPrivate: 'Приватный', visMixed: 'Приватные компоненты',
       featured: 'Избранное', noProjects: 'Проектов пока нет.'
     }
@@ -56,19 +60,30 @@
       return '<div class="carousel-placeholder"><span>🖼️ ' + esc(L[lang].carouselSoon) + '</span></div>';
     }
     var n = man.count, base = man.base;
+    var expandable = p.id === 'ai-command-center';
     function src(i) { return base + '/slide-' + pad2(i) + '-' + lang + '.webp'; }
     var dots = '';
     for (var i = 0; i < n; i++) {
-      dots += '<button class="carousel-dot' + (i === 0 ? ' active' : '') + '" data-index="' + i + '" aria-label="' + (i + 1) + '"></button>';
+      dots += '<button type="button" class="carousel-dot' + (i === 0 ? ' active' : '') + '" data-index="' + i + '" aria-label="' + esc(L[lang].slide + ' ' + (i + 1)) + '"' + (i === 0 ? ' aria-current="true"' : '') + '></button>';
     }
+    var image = '<img class="carousel-img" src="' + src(1) + '" alt="' + esc(t(p.title, lang)) + ' — 1 / ' + n + '">';
+    var frame = expandable
+      ? '<button type="button" class="carousel-expand" aria-label="' + esc(L[lang].enlarge) + '" aria-haspopup="dialog" title="' + esc(L[lang].enlarge) + '">' + image + '<span class="carousel-zoom-hint" aria-hidden="true">' + esc(L[lang].zoom) + '</span></button>'
+      : image;
+    var dialog = expandable
+      ? '<dialog class="carousel-lightbox" aria-labelledby="aicc-lightbox-title">' +
+        '<div class="lightbox-head"><h4 id="aicc-lightbox-title">' + esc(L[lang].dialogLabel) + '</h4><button type="button" class="lightbox-close" aria-label="' + esc(L[lang].close) + '">' + esc(L[lang].close) + '</button></div>' +
+        '<img class="lightbox-img" src="' + src(1) + '" alt="' + esc(t(p.title, lang)) + ' — 1 / ' + n + '">' +
+        '<p class="lightbox-caption"><span class="lightbox-counter">1 / ' + n + '</span> · ' + esc(t(p.title, lang)) + '</p></dialog>'
+      : '';
     return '<div class="carousel" data-carousel data-count="' + n + '" data-base="' + esc(base) + '" data-lang="' + lang + '" tabindex="0" role="region" aria-label="' + esc(t(p.title, lang)) + '">' +
-      '<div class="carousel-frame"><img class="carousel-img" src="' + src(1) + '" alt="' + esc(t(p.title, lang)) + ' — 1 / ' + n + '"></div>' +
+      '<div class="carousel-frame">' + frame + '</div>' +
       '<div class="carousel-controls">' +
-        '<button class="carousel-btn carousel-prev" aria-label="' + esc(L[lang].prev) + '">‹</button>' +
-        '<span class="carousel-counter">1 / ' + n + '</span>' +
-        '<button class="carousel-btn carousel-next" aria-label="' + esc(L[lang].next) + '">›</button>' +
+        '<button type="button" class="carousel-btn carousel-prev" aria-label="' + esc(L[lang].prev) + '">‹</button>' +
+        '<span class="carousel-counter" aria-live="polite">1 / ' + n + '</span>' +
+        '<button type="button" class="carousel-btn carousel-next" aria-label="' + esc(L[lang].next) + '">›</button>' +
       '</div>' +
-      '<div class="carousel-dots">' + dots + '</div>' +
+      '<div class="carousel-dots">' + dots + '</div>' + dialog +
       '</div>';
   }
 
@@ -143,19 +158,42 @@
       var img = car.querySelector('.carousel-img');
       var counter = car.querySelector('.carousel-counter');
       var dots = car.querySelectorAll('.carousel-dot');
+      var expand = car.querySelector('.carousel-expand');
+      var dialog = car.querySelector('.carousel-lightbox');
+      var lightboxImg = car.querySelector('.lightbox-img');
+      var lightboxCounter = car.querySelector('.lightbox-counter');
       if (!n || !img) return;
       var idx = 0;
       function src(i) { return base + '/slide-' + pad2(i + 1) + '-' + lang + '.webp'; }
       function go(i) {
         idx = (i + n) % n;
+        var alt = (car.getAttribute('aria-label') || '') + ' — ' + (idx + 1) + ' / ' + n;
         img.src = src(idx);
-        img.alt = (car.getAttribute('aria-label') || '') + ' ' + (idx + 1) + ' / ' + n;
+        img.alt = alt;
         if (counter) counter.textContent = (idx + 1) + ' / ' + n;
-        dots.forEach(function (d, k) { d.classList.toggle('active', k === idx); });
+        if (lightboxImg) {
+          lightboxImg.src = src(idx);
+          lightboxImg.alt = alt;
+        }
+        if (lightboxCounter) lightboxCounter.textContent = (idx + 1) + ' / ' + n;
+        dots.forEach(function (d, k) {
+          d.classList.toggle('active', k === idx);
+          if (k === idx) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
       }
       var prev = car.querySelector('.carousel-prev'), next = car.querySelector('.carousel-next');
       if (prev) prev.addEventListener('click', function () { go(idx - 1); });
       if (next) next.addEventListener('click', function () { go(idx + 1); });
+      if (expand && dialog) {
+        var close = dialog.querySelector('.lightbox-close');
+        expand.addEventListener('click', function () { dialog.showModal(); });
+        if (close) close.addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', function () { expand.focus(); });
+      }
       dots.forEach(function (d) { d.addEventListener('click', function () { go(parseInt(d.getAttribute('data-index'), 10)); }); });
       var sx = null;
       car.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });

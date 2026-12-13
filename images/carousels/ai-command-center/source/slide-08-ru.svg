@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Cloud-native развёртывание</title>
+<desc id="desc">Девять работоспособных сервисов в изолированном kind</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="0.55" stop-color="#0a1728"/><stop offset="1" stop-color="#10182b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#1b6575" stop-opacity=".22"/><stop offset="1" stop-color="#07111f" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6f96b8" stroke-opacity=".045"/></pattern>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#55d6e8"/></marker>
+<marker id="arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#ad91ff"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#54d6a2"/></marker>
+<marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#f4bd65"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<ellipse cx="1550" cy="20" rx="760" ry="500" fill="url(#halo)"/>
+<rect x="60" y="48" width="8" height="76" rx="4" fill="#55d6e8"/>
+<text x="90" y="67" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="2.3">AICC / АРХИТЕКТУРНЫЙ КЕЙС</text>
+<text x="90" y="119" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="45" font-weight="700" text-anchor="start" letter-spacing="0">Cloud-native развёртывание</text>
+<text x="1860" y="68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="1.5">08 / 09</text>
+<text x="1860" y="111" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0">Девять работоспособных сервисов в изолированном kind</text>
+<path d="M60 145H1860" stroke="#284158"/>
+<path d="M60 1010H1860" stroke="#284158"/>
+<text x="60" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0.7">ПРИВАТНЫЙ · В РАБОТЕ  /  ПРОВЕРЕНО В ИЗОЛИРОВАННОМ KIND, НЕ В PRODUCTION</text>
+<text x="1860" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="end" letter-spacing="1.2">AICC · 2026</text>
+<rect x="60" y="180" width="1270" height="780" rx="18" fill="#55d6e805" stroke="#55d6e8" stroke-width="1.5"/>
+<text x="90" y="220" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.8">KUBERNETES · ISOLATED KIND</text>
+<rect x="90" y="245" width="350" height="100" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="90" y="263" width="4" height="64" rx="2" fill="#55d6e8"/>
+<text x="114" y="285.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Helm</text>
+<text x="114" y="316.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Развёртывание через chart</text>
+<rect x="480" y="245" width="390" height="100" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="480" y="263" width="4" height="64" rx="2" fill="#54d6a2"/>
+<text x="504" y="285.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Migration Jobs</text>
+<text x="504" y="315.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Все девять Jobs завершены</text>
+<rect x="910" y="245" width="360" height="100" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="910" y="263" width="4" height="64" rx="2" fill="#55d6e8"/>
+<text x="934" y="285.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Конфигурация</text>
+<text x="934" y="315.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">ConfigMaps · Secrets</text>
+<rect x="90" y="390" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="90" y="408" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="114" y="430.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">API Gateway</text>
+<text x="114" y="456.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="114" y="498" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="490" y="390" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="490" y="408" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="514" y="430.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Control Plane</text>
+<text x="514" y="456.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="514" y="498" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="890" y="390" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="890" y="408" width="4" height="89" rx="2" fill="#ad91ff"/>
+<text x="914" y="430.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Task Orchestrator</text>
+<text x="914" y="456.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="914" y="498" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="90" y="545" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="90" y="563" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="114" y="585.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Agent Registry</text>
+<text x="114" y="611.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="114" y="653" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="490" y="545" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="490" y="563" width="4" height="89" rx="2" fill="#ad91ff"/>
+<text x="514" y="585.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Runtime Integration</text>
+<text x="514" y="611.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="514" y="653" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="890" y="545" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="890" y="563" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="914" y="585.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Model Catalog</text>
+<text x="914" y="611.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="914" y="653" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="90" y="700" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="90" y="718" width="4" height="89" rx="2" fill="#ad91ff"/>
+<text x="114" y="740.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Evaluation</text>
+<text x="114" y="766.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="114" y="808" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="490" y="700" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="490" y="718" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="514" y="740.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Asset Service</text>
+<text x="514" y="766.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="514" y="808" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="890" y="700" width="360" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="890" y="718" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="914" y="740.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="start" letter-spacing="0">Audit Service</text>
+<text x="914" y="766.6" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Deployment + Service</text>
+<text x="914" y="808" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">readiness · liveness · resource limits</text>
+<rect x="90" y="865" width="1180" height="65" rx="18" fill="#54d6a20e" stroke="#54d6a2" stroke-width="1.5"/>
+<text x="680" y="906" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" text-anchor="middle" letter-spacing="0">Проверено: девять healthy-сервисов · образы с digest · service discovery</text>
+<rect x="1370" y="180" width="490" height="220" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1370" y="198" width="4" height="184" rx="2" fill="#54d6a2"/>
+<text x="1394" y="220.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="650" text-anchor="start" letter-spacing="0">Доказательства развёртывания</text>
+<text x="1394" y="252.5" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Проверены readiness и liveness Pod.</text>
+<text x="1394" y="279.5" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Маршрутизация Gateway и завершение</text>
+<text x="1394" y="306.5" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">миграций подтверждены.</text>
+<rect x="1390" y="352" width="450" height="36" rx="18" fill="#54d6a2" fill-opacity=".10" stroke="#54d6a2" stroke-opacity=".5"/>
+<text x="1615.0" y="376" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">ИЗОЛИРОВАННЫЙ KIND · НЕ PRODUCTION</text>
+<rect x="1370" y="440" width="490" height="290" rx="16" fill="#f4bd6512" stroke="#f4bd65" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="1392" y="474" fill="#f4bd65" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">NetworkPolicies</text>
+<text x="1392" y="506" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Политики присутствуют в конфигурации</text>
+<text x="1392" y="531" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">развёртывания, но применение НЕ ПРОВЕРЕНО: в</text>
+<text x="1392" y="556" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">тестовом kind не было enforcing CNI.</text>
+<rect x="1370" y="770" width="490" height="190" rx="16" fill="#f4bd6512" stroke="#f4bd65" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="1392" y="804" fill="#f4bd65" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">Оставшаяся публикация</text>
+<text x="1392" y="836" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Публикация GitOps и развёртывание Argo CD не</text>
+<text x="1392" y="861" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">завершены.</text>
+</svg>

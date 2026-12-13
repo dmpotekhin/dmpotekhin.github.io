@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">AICC — AI Command Center</title>
+<desc id="desc">Распределённая платформа управления ИИ</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="0.55" stop-color="#0a1728"/><stop offset="1" stop-color="#10182b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#1b6575" stop-opacity=".22"/><stop offset="1" stop-color="#07111f" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6f96b8" stroke-opacity=".045"/></pattern>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#55d6e8"/></marker>
+<marker id="arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#ad91ff"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#54d6a2"/></marker>
+<marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#f4bd65"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<ellipse cx="1550" cy="20" rx="760" ry="500" fill="url(#halo)"/>
+<rect x="60" y="48" width="8" height="76" rx="4" fill="#55d6e8"/>
+<text x="90" y="67" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="2.3">AICC / АРХИТЕКТУРНЫЙ КЕЙС</text>
+<text x="90" y="119" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="45" font-weight="700" text-anchor="start" letter-spacing="0">AICC — AI Command Center</text>
+<text x="1860" y="68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="1.5">01 / 09</text>
+<text x="1860" y="111" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0">Распределённая платформа управления ИИ</text>
+<path d="M60 145H1860" stroke="#284158"/>
+<path d="M60 1010H1860" stroke="#284158"/>
+<text x="60" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0.7">ПРИВАТНЫЙ · В РАБОТЕ  /  ПРОВЕРЕНО В ИЗОЛИРОВАННОМ KIND, НЕ В PRODUCTION</text>
+<text x="1860" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="end" letter-spacing="1.2">AICC · 2026</text>
+<rect x="60" y="330" width="200" height="130" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="60" y="348" width="4" height="94" rx="2" fill="#55d6e8"/>
+<text x="84" y="370.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Пользователи</text>
+<text x="84" y="398.32" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">/ клиенты</text>
+<text x="84" y="429.64" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Внешний доступ</text>
+<rect x="330" y="330" width="240" height="130" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="330" y="348" width="4" height="94" rx="2" fill="#55d6e8"/>
+<text x="354" y="370.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">API Gateway</text>
+<text x="354" y="401.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Единая внешняя</text>
+<text x="354" y="428.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">точка входа</text>
+<rect x="650" y="185" width="280" height="130" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="650" y="203" width="4" height="94" rx="2" fill="#55d6e8"/>
+<text x="674" y="225.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Control Plane</text>
+<text x="674" y="256.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Проекты, конфигурация и</text>
+<text x="674" y="283.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">администрирование</text>
+<rect x="650" y="385" width="280" height="155" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="650" y="403" width="4" height="119" rx="2" fill="#ad91ff"/>
+<text x="674" y="425.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Task Orchestrator</text>
+<text x="674" y="456.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0">Планы, согласования и</text>
+<text x="674" y="481.96999999999997" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0">состояние задач</text>
+<rect x="670" y="492" width="240" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="790.0" y="516" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14.560439560439555" font-weight="700" text-anchor="middle" letter-spacing="0.5">ЕДИНСТВЕННЫЙ ОРКЕСТРАТОР</text>
+<rect x="1000" y="180" width="240" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1000" y="198" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="1024" y="220.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Agent Registry</text>
+<text x="1024" y="251.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Возможности и</text>
+<text x="1024" y="278.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">допуск агентов</text>
+<rect x="1000" y="360" width="240" height="145" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1000" y="378" width="4" height="109" rx="2" fill="#ad91ff"/>
+<text x="1024" y="400.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Runtime</text>
+<text x="1024" y="428.32" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Integration</text>
+<text x="1024" y="459.64" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Только адаптер и</text>
+<text x="1024" y="486.64" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">перенаправление</text>
+<rect x="1330" y="180" width="240" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1330" y="198" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="1354" y="220.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Model Catalog</text>
+<text x="1354" y="251.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Метаданные и выбор</text>
+<text x="1354" y="278.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">моделей</text>
+<rect x="1330" y="350" width="240" height="120" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1330" y="368" width="4" height="84" rx="2" fill="#ad91ff"/>
+<text x="1354" y="390.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Evaluation</text>
+<text x="1354" y="421.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Качество и</text>
+<text x="1354" y="448.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">производительность</text>
+<rect x="1330" y="520" width="240" height="115" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1330" y="538" width="4" height="79" rx="2" fill="#54d6a2"/>
+<text x="1354" y="560.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Asset Service</text>
+<text x="1354" y="591.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Артефакты и</text>
+<text x="1354" y="618.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">метаданные</text>
+<rect x="1000" y="550" width="240" height="110" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1000" y="568" width="4" height="74" rx="2" fill="#54d6a2"/>
+<text x="1024" y="590.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Audit Service</text>
+<text x="1024" y="621.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Надёжная история</text>
+<text x="1024" y="648.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">событий</text>
+<rect x="1620" y="335" width="230" height="175" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1620" y="353" width="4" height="139" rx="2" fill="#f4bd65"/>
+<text x="1644" y="375.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0">Внешние runtime</text>
+<text x="1644" y="400.96" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0">агентов</text>
+<text x="1644" y="429.92" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Независимые</text>
+<text x="1644" y="454.22" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">инструменты</text>
+<text x="1644" y="478.52000000000004" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">выполнения</text>
+<path d="M260 395 L330 395" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M570 375 L610 375 L610 250 L650 250" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M570 415 L650 415 L650 445" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M930 425 L965 425 L965 242 L1000 242" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M930 465 L1000 465" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M1240 420 L1330 420" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M1570 425 L1620 425" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M1120 360 L1120 305" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-cyan)"/>
+<path d="M1330 242 L1240 242" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-cyan)"/>
+<rect x="330" y="720" width="1260" height="82" rx="18" fill="#ad91ff12" stroke="#ad91ff" stroke-width="1.5"/>
+<text x="365" y="754" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" letter-spacing="0">Kafka</text>
+<text x="465" y="753" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0">Асинхронные события · доставка at-least-once</text>
+<text x="465" y="781" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Издатели: Orchestrator · Registry · Evaluation · Runtime Integration</text>
+<path d="M790 540 L790 720" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M1120 635 L1120 720" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M1450 635 L1450 720" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M1120 660 L1120 685 L1050 685 L1050 720" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-violet)"/>
+<rect x="330" y="840" width="530" height="110" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="330" y="858" width="4" height="74" rx="2" fill="#54d6a2"/>
+<text x="354" y="880.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">PostgreSQL</text>
+<text x="354" y="910.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Данные принадлежат сервисам · нет общих таблиц</text>
+<rect x="900" y="840" width="330" height="110" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="900" y="858" width="4" height="74" rx="2" fill="#54d6a2"/>
+<text x="924" y="880.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Redis</text>
+<text x="924" y="910.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Кеш и временное состояние там,</text>
+<text x="924" y="934.4399999999999" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">где применимо</text>
+<rect x="1270" y="840" width="590" height="110" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1270" y="858" width="4" height="74" rx="2" fill="#55d6e8"/>
+<text x="1294" y="880.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Явные границы</text>
+<text x="1294" y="910.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">REST для запросов · события для асинхронных фактов</text>
+</svg>

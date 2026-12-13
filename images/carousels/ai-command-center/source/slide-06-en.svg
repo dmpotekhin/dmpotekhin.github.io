@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Agent Runtime Integration</title>
+<desc id="desc">One orchestrator, independent execution tools</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="0.55" stop-color="#0a1728"/><stop offset="1" stop-color="#10182b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#1b6575" stop-opacity=".22"/><stop offset="1" stop-color="#07111f" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6f96b8" stroke-opacity=".045"/></pattern>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#55d6e8"/></marker>
+<marker id="arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#ad91ff"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#54d6a2"/></marker>
+<marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#f4bd65"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<ellipse cx="1550" cy="20" rx="760" ry="500" fill="url(#halo)"/>
+<rect x="60" y="48" width="8" height="76" rx="4" fill="#55d6e8"/>
+<text x="90" y="67" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="2.3">AICC / ARCHITECTURE CASE STUDY</text>
+<text x="90" y="119" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="45" font-weight="700" text-anchor="start" letter-spacing="0">Agent Runtime Integration</text>
+<text x="1860" y="68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="1.5">06 / 09</text>
+<text x="1860" y="111" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0">One orchestrator, independent execution tools</text>
+<path d="M60 145H1860" stroke="#284158"/>
+<path d="M60 1010H1860" stroke="#284158"/>
+<text x="60" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0.7">PRIVATE · IN PROGRESS  /  VERIFIED IN ISOLATED KIND, NOT PRODUCTION</text>
+<text x="1860" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="end" letter-spacing="1.2">AICC · 2026</text>
+<rect x="60" y="180" width="1190" height="765" rx="18" fill="#55d6e806" stroke="#55d6e8" stroke-width="1.5"/>
+<text x="90" y="220" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.8">AICC · GOVERNANCE AND EXECUTION CONTROL</text>
+<rect x="100" y="265" width="320" height="135" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="100" y="283" width="4" height="99" rx="2" fill="#55d6e8"/>
+<text x="124" y="305.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Control Plane</text>
+<text x="124" y="336.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Projects, configuration and</text>
+<text x="124" y="363.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">permissions</text>
+<rect x="520" y="265" width="330" height="135" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="520" y="283" width="4" height="99" rx="2" fill="#55d6e8"/>
+<text x="544" y="305.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Agent Registry</text>
+<text x="544" y="336.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Capabilities, availability and</text>
+<text x="544" y="363.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">eligibility</text>
+<rect x="890" y="265" width="300" height="135" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="890" y="283" width="4" height="99" rx="2" fill="#55d6e8"/>
+<text x="914" y="305.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Model Catalog</text>
+<text x="914" y="336.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Model metadata and</text>
+<text x="914" y="363.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">selection context</text>
+<rect x="330" y="490" width="540" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="330" y="508" width="4" height="154" rx="2" fill="#ad91ff"/>
+<text x="354" y="530.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="650" text-anchor="start" letter-spacing="0">Task Orchestrator</text>
+<text x="354" y="564.86" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0">Owns task plans, approvals, assignment and</text>
+<text x="354" y="593.21" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0">authoritative state transitions.</text>
+<rect x="350" y="632" width="500" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="600.0" y="656" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">ONLY AUTHORITATIVE EXECUTION ORCHESTRATOR</text>
+<rect x="330" y="755" width="540" height="135" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="330" y="773" width="4" height="99" rx="2" fill="#ad91ff"/>
+<text x="354" y="795.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="26" font-weight="650" text-anchor="start" letter-spacing="0">Runtime Integration</text>
+<text x="354" y="828.68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Adapter / forwarder — not a second orchestration</text>
+<text x="354" y="855.68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">engine.</text>
+<path d="M420 350 L600 350 L600 490" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M685 400 L685 490" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-cyan)"/>
+<path d="M1040 400 L1040 580 L870 580" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-cyan)"/>
+<path d="M600 680 L600 755" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="1320" y="180" width="540" height="765" rx="18" fill="#f4bd6506" stroke="#f4bd65" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="1350" y="220" fill="#f4bd65" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.8">EXTERNAL BOUNDARY</text>
+<rect x="1370" y="310" width="440" height="200" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1370" y="328" width="4" height="164" rx="2" fill="#f4bd65"/>
+<text x="1394" y="350.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="26" font-weight="650" text-anchor="start" letter-spacing="0">Independent agent runtimes</text>
+<text x="1394" y="383.68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">Execution tools remain outside AICC</text>
+<text x="1394" y="413.38" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">and usable independently.</text>
+<rect x="1370" y="590" width="440" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1370" y="608" width="4" height="154" rx="2" fill="#55d6e8"/>
+<text x="1394" y="630.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="26" font-weight="650" text-anchor="start" letter-spacing="0">Adapter contract</text>
+<text x="1394" y="663.68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">AICC forwards execution requests</text>
+<text x="1394" y="693.38" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">and receives runtime results.</text>
+<path d="M870 822 L1270 822 L1270 685 L1370 685" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M1370 510 L1270 510 L1270 410 L1190 410" fill="none" stroke="#f4bd65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-amber)"/>
+<text x="1590" y="855" fill="#f4bd65" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" text-anchor="middle" letter-spacing="0">Runtimes are not embedded in AICC.</text>
+</svg>

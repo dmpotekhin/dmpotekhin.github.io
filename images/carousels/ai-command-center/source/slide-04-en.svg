@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Reliable Event Processing</title>
+<desc id="desc">Transactional Outbox and durable Audit Inbox</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="0.55" stop-color="#0a1728"/><stop offset="1" stop-color="#10182b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#1b6575" stop-opacity=".22"/><stop offset="1" stop-color="#07111f" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6f96b8" stroke-opacity=".045"/></pattern>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#55d6e8"/></marker>
+<marker id="arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#ad91ff"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#54d6a2"/></marker>
+<marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#f4bd65"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<ellipse cx="1550" cy="20" rx="760" ry="500" fill="url(#halo)"/>
+<rect x="60" y="48" width="8" height="76" rx="4" fill="#55d6e8"/>
+<text x="90" y="67" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="2.3">AICC / ARCHITECTURE CASE STUDY</text>
+<text x="90" y="119" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="45" font-weight="700" text-anchor="start" letter-spacing="0">Reliable Event Processing</text>
+<text x="1860" y="68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="1.5">04 / 09</text>
+<text x="1860" y="111" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0">Transactional Outbox and durable Audit Inbox</text>
+<path d="M60 145H1860" stroke="#284158"/>
+<path d="M60 1010H1860" stroke="#284158"/>
+<text x="60" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0.7">PRIVATE · IN PROGRESS  /  VERIFIED IN ISOLATED KIND, NOT PRODUCTION</text>
+<text x="1860" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="end" letter-spacing="1.2">AICC · 2026</text>
+<rect x="1390" y="165" width="420" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="1600.0" y="189" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0.5">AT-LEAST-ONCE DELIVERY</text>
+<text x="60" y="190" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.2">OUTBOX IMPLEMENTED IN FOUR PUBLISHERS</text>
+<rect x="60" y="215" width="295" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="207.5" y="239" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0.5">Task Orchestrator</text>
+<rect x="385" y="215" width="295" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="532.5" y="239" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0.5">Agent Registry</text>
+<rect x="710" y="215" width="295" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="857.5" y="239" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0.5">Evaluation</text>
+<rect x="1035" y="215" width="295" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="1182.5" y="239" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0.5">Runtime Integration</text>
+<rect x="45" y="355" width="240" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="45" y="373" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="69" y="395.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Business</text>
+<text x="69" y="419.78" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">transaction</text>
+<text x="69" y="447.56" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">State change begins</text>
+<path d="M285 450 L310 450" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="310" y="355" width="240" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="310" y="373" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="334" y="395.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Transactional</text>
+<text x="334" y="419.78" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Outbox</text>
+<text x="334" y="447.56" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">State + event written</text>
+<text x="334" y="471.86" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">atomically</text>
+<path d="M550 450 L575 450" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="575" y="355" width="240" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="575" y="373" width="4" height="154" rx="2" fill="#ad91ff"/>
+<text x="599" y="395.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Outbox relay</text>
+<text x="599" y="422.78" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Publishes pending</text>
+<text x="599" y="447.08" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">events</text>
+<path d="M815 450 L840 450" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="840" y="355" width="240" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="840" y="373" width="4" height="154" rx="2" fill="#ad91ff"/>
+<text x="864" y="395.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Kafka</text>
+<text x="864" y="422.78" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Durable event</text>
+<text x="864" y="447.08" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">transport</text>
+<path d="M1080 450 L1105 450" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="1105" y="355" width="240" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1105" y="373" width="4" height="154" rx="2" fill="#ad91ff"/>
+<text x="1129" y="395.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Consumer</text>
+<text x="1129" y="422.78" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Receives event ID</text>
+<path d="M1345 450 L1370 450" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="1370" y="355" width="240" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1370" y="373" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="1394" y="395.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Durable Audit Inbox</text>
+<text x="1394" y="422.78" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">PostgreSQL</text>
+<text x="1394" y="447.08" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">deduplication</text>
+<path d="M1610 450 L1635 450" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="1635" y="355" width="240" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1635" y="373" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="1659" y="395.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">Business</text>
+<text x="1659" y="419.78" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0">processing</text>
+<text x="1659" y="447.56" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Idempotent effect</text>
+<rect x="60" y="610" width="550" height="145" rx="16" fill="#54d6a212" stroke="#54d6a2" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="82" y="644" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">Atomic write</text>
+<text x="82" y="676" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Business state and the Outbox record commit in one</text>
+<text x="82" y="701" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">database transaction.</text>
+<rect x="650" y="610" width="550" height="145" rx="16" fill="#ad91ff12" stroke="#ad91ff" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="672" y="644" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">Duplicate-safe consumption</text>
+<text x="672" y="676" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Stable event IDs and durable Inbox records make repeated</text>
+<text x="672" y="701" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">delivery safe.</text>
+<rect x="1240" y="610" width="580" height="145" rx="16" fill="#55d6e812" stroke="#55d6e8" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="1262" y="644" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">Recovery is explicit</text>
+<text x="1262" y="676" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">A consumer restart does not require an exactly-once claim.</text>
+<rect x="60" y="805" width="560" height="150" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="60" y="823" width="4" height="114" rx="2" fill="#55d6e8"/>
+<text x="84" y="845.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Retry + backoff</text>
+<text x="84" y="875.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0">Temporary failures are retried with bounded delay.</text>
+<rect x="660" y="805" width="560" height="150" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="660" y="823" width="4" height="114" rx="2" fill="#55d6e8"/>
+<text x="684" y="845.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Lease recovery</text>
+<text x="684" y="875.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0">Abandoned processing can be reclaimed safely.</text>
+<rect x="1260" y="805" width="560" height="150" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1260" y="823" width="4" height="114" rx="2" fill="#f4bd65"/>
+<text x="1284" y="845.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">DEAD letter state</text>
+<text x="1284" y="875.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0">Exhausted events remain visible for intervention.</text>
+</svg>

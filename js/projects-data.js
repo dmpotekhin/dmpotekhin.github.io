@@ -156,70 +156,76 @@ window.PROJECTS_DATA = [
     status: { en: "Private · in progress", ru: "Приватный · в работе" },
     title: { en: "AI Command Center", ru: "AI Command Center" },
     subtitle: {
-      en: "Orchestration and governance layer for AI agents",
-      ru: "Слой оркестрации и управления AI-агентами"
+      en: "A distributed AI platform for agent orchestration, governance and reliable execution",
+      ru: "Распределённая AI-платформа для оркестрации агентов, управления и надёжного выполнения"
     },
-    category: { en: "AI Orchestration · Governance", ru: "Оркестрация AI · Управление" },
+    category: { en: "Microservices · Event-driven AI · Platform Engineering", ru: "Микросервисы · Event-driven AI · Platform Engineering" },
     short: {
-      en: "A private system for coordinating multiple AI agents with explicit capabilities, task planning, approvals and execution control. Described at a safe, high level — the repository and internals are private.",
-      ru: "Приватная система координации нескольких AI-агентов с явными возможностями, планированием задач, согласованиями и контролем исполнения. Описано на безопасном уровне — репозиторий и внутренности приватны."
+      en: "A flagship engineering case study: nine independently deployable services, one authoritative Task Orchestrator, REST and Kafka communication, service-owned PostgreSQL data, Redis, Kubernetes, Jenkins CI/CD and Prometheus/Grafana observability. Verified in an isolated kind environment; private and still in progress.",
+      ru: "Флагманский инженерный кейс: девять независимо развёртываемых сервисов, один авторитетный Task Orchestrator, REST и Kafka, собственные PostgreSQL-базы сервисов, Redis, Kubernetes, Jenkins CI/CD и наблюдаемость Prometheus/Grafana. Проверено в изолированном kind; приватный проект в разработке."
     },
     problem: {
-      en: "Giving agents real tools without structure is unsafe: capabilities are unclear, actions are hard to audit, and there is no consistent place for planning, approvals and observability.",
-      ru: "Давать агентам реальные инструменты без структуры небезопасно: возможности неясны, действия трудно аудировать, нет единого места для планирования, согласований и наблюдаемости."
+      en: "Multi-agent execution needs more than prompts and tool calls: it needs explicit ownership of task state, controlled runtime integration, durable audit history, repeatable delivery and useful operational signals — without allowing duplicate messages or partial failures to corrupt the workflow.",
+      ru: "Для выполнения задач несколькими агентами недостаточно промптов и вызовов инструментов: нужны явное владение состоянием задач, контролируемая интеграция runtime, надёжная история аудита, воспроизводимая поставка и полезные эксплуатационные сигналы — без нарушения workflow из-за дубликатов и частичных сбоев."
     },
     solution: {
-      en: "A control layer with an agent registry and explicit capability governance, task planning, approval workflows, execution control and observability, so agent actions stay bounded and auditable.",
-      ru: "Слой управления с реестром агентов и явным управлением возможностями, планированием задач, workflow согласований, контролем исполнения и наблюдаемостью — чтобы действия агентов оставались ограниченными и аудируемыми."
+      en: "A service-oriented control plane with clear business and data boundaries. The Task Orchestrator alone owns execution state; Runtime Integration forwards work through adapters to independent external runtimes. Transactional Outbox, durable Audit Inbox, idempotency and recovery states make asynchronous processing duplicate-safe.",
+      ru: "Сервис-ориентированный control plane с явными бизнес-границами и границами данных. Только Task Orchestrator владеет состоянием выполнения; Runtime Integration передаёт работу через адаптеры независимым внешним runtime. Transactional Outbox, durable Audit Inbox, идемпотентность и состояния восстановления обеспечивают безопасную обработку дубликатов."
     },
     architecture: {
-      en: "Conceptual: Agent Registry + capability policies → task planner → approval gate → execution control → observability. Specific components and internals are private.",
-      ru: "Концептуально: реестр агентов + политики возможностей → планировщик задач → шлюз согласований → контроль исполнения → наблюдаемость. Конкретные компоненты и внутренности приватны."
+      en: "API Gateway → Control Plane / Task Orchestrator → Agent Registry and Runtime Integration → external agent runtimes. Model Catalog, Evaluation, Asset Service and Audit Service own focused responsibilities. REST handles synchronous requests; Kafka carries asynchronous facts. Each service owns its PostgreSQL persistence; Redis holds appropriate temporary state.",
+      ru: "API Gateway → Control Plane / Task Orchestrator → Agent Registry и Runtime Integration → внешние runtime агентов. Model Catalog, Evaluation, Asset Service и Audit Service отвечают за отдельные зоны. REST обслуживает синхронные запросы; Kafka передаёт асинхронные факты. Каждый сервис владеет своей PostgreSQL-персистентностью; Redis хранит подходящее временное состояние."
     },
     aiEngineering: {
       en: [
-        "Agent registry with per-agent capability scopes",
-        "Capability governance and explicit tool permissions",
-        "Task planning with approval workflows before risky actions",
-        "Execution control and observability for agent runs",
-        "Model routing (owner-reported)"
+        "Authoritative task planning, approvals, assignment and execution state in one orchestrator",
+        "Agent capability and eligibility records separated from runtime adapters",
+        "External agent runtimes remain independent tools rather than embedded components",
+        "At-least-once event processing with stable event IDs, durable deduplication and idempotent handling",
+        "Retry with backoff, lease recovery and explicit DEAD-letter state instead of an exactly-once claim",
+        "Model metadata isolated behind the Model Catalog boundary"
       ],
       ru: [
-        "Реестр агентов со скоупами возможностей на каждого",
-        "Управление возможностями и явные права на инструменты",
-        "Планирование задач с согласованиями перед рискованными действиями",
-        "Контроль исполнения и наблюдаемость прогонов агентов",
-        "Маршрутизация моделей (по данным владельца)"
+        "Планы задач, согласования, назначение и состояние выполнения принадлежат одному оркестратору",
+        "Возможности и допуск агентов отделены от runtime-адаптеров",
+        "Внешние runtime агентов остаются независимыми инструментами, а не встроенными компонентами",
+        "Доставка at-least-once со стабильными ID событий, надёжной дедупликацией и идемпотентной обработкой",
+        "Повторы с backoff, восстановление lease и явное DEAD-состояние вместо заявления exactly-once",
+        "Метаданные моделей изолированы за границей Model Catalog"
       ]
     },
-    technologies: ["Python", "Agent orchestration", "Capability governance", "Approval workflows", "Observability"],
+    technologies: ["Python", "FastAPI", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "Helm", "Jenkins", "Trivy", "Syft", "Prometheus", "Grafana", "Alertmanager"],
     engineeringDecisions: {
       en: [
-        "Explicit permissions over implicit trust",
-        "Approvals as a first-class step, not an afterthought",
-        "Observability built into the control layer"
+        "Nine services only where a distinct responsibility and data owner justify the boundary",
+        "Transactional Outbox in four publishers: Task Orchestrator, Agent Registry, Evaluation and Runtime Integration",
+        "Durable PostgreSQL Audit Inbox for consumer deduplication; no distributed transaction or exactly-once fiction",
+        "Immutable image digests and Helm-managed deployment artifacts",
+        "Public architecture described without exposing private source, configuration or infrastructure details"
       ],
       ru: [
-        "Явные права вместо неявного доверия",
-        "Согласования как полноценный шаг, а не запоздалая мысль",
-        "Наблюдаемость, встроенная в слой управления"
+        "Девять сервисов — только там, где отдельная ответственность и владелец данных оправдывают границу",
+        "Transactional Outbox в четырёх издателях: Task Orchestrator, Agent Registry, Evaluation и Runtime Integration",
+        "Надёжный PostgreSQL Audit Inbox для дедупликации; без распределённых транзакций и фикции exactly-once",
+        "Неизменяемые digest образов и артефакты развёртывания под управлением Helm",
+        "Публичное описание архитектуры без раскрытия приватного кода, конфигурации и инфраструктуры"
       ]
     },
     testing: {
-      en: "Status and test results are not published while the project is private and in progress. Not claimed as production-ready.",
-      ru: "Статус и результаты тестов не публикуются, пока проект приватный и в работе. Не заявляется как production-ready."
+      en: "Verified in isolated Kubernetes: all nine services healthy, all nine migration Jobs completed, Gateway routing checked, images digest-pinned, Prometheus targets healthy and alerts loaded. PostgreSQL backup/restore, deployment rollback, and Jenkins pipeline/build-history recovery were exercised. This is isolated validation, not production acceptance.",
+      ru: "Проверено в изолированном Kubernetes: все девять сервисов healthy, все девять migration Jobs завершены, маршрутизация Gateway проверена, образы закреплены digest, targets Prometheus healthy и алерты загружены. Выполнены PostgreSQL backup/restore, rollback развёртывания и восстановление pipeline/истории сборок Jenkins. Это изолированная проверка, не production-приёмка."
     },
     results: {
-      en: "An in-progress control layer for personal multi-agent work.",
-      ru: "Слой управления в разработке для личной работы с несколькими агентами."
+      en: "A working distributed-platform case study with reproducible service images, CI security scanning, CycloneDX/SPDX SBOM generation, Helm deployment and operational recovery evidence.",
+      ru: "Работающий кейс распределённой платформы с воспроизводимыми образами сервисов, security-проверками в CI, генерацией CycloneDX/SPDX SBOM, Helm-развёртыванием и доказательствами эксплуатационного восстановления."
     },
     limitations: {
-      en: "Private and unfinished; some capabilities are planned, not complete. Details intentionally withheld.",
-      ru: "Приватный и незавершённый; часть возможностей запланирована, не завершена. Детали намеренно не раскрываются."
+      en: "Private and in progress; not production-ready. NetworkPolicy enforcement was not verified without an enforcing CNI. GitOps publication and Argo CD deployment are incomplete. Outbox pending/dead and consumer-lag metrics are missing; Loki aggregation and distributed tracing are not confirmed.",
+      ru: "Приватный проект в разработке; не production-ready. Применение NetworkPolicy не проверено без enforcing CNI. Публикация GitOps и развёртывание Argo CD не завершены. Нет метрик Outbox pending/dead и consumer lag; агрегация Loki и distributed tracing не подтверждены."
     },
     contribution: {
-      en: "Designed the orchestration and governance approach; implementation with AI coding agents, human review, iterative development.",
-      ru: "Спроектировал подход к оркестрации и управлению; реализация с AI-агентами, ручным ревью, итеративной разработкой."
+      en: "Architecture, service and data boundaries, reliability model, delivery workflow and validation strategy; implementation with AI coding agents under human review and behavioral verification.",
+      ru: "Архитектура, границы сервисов и данных, модель надёжности, процесс поставки и стратегия проверки; реализация с AI-кодинг-агентами под ручным ревью и поведенческой проверкой."
     },
     carousel: []
   },

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">CI/CD и цепочка поставки ПО</title>
+<desc id="desc">Воспроизводимые сборки, проверки и доказательства</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="0.55" stop-color="#0a1728"/><stop offset="1" stop-color="#10182b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#1b6575" stop-opacity=".22"/><stop offset="1" stop-color="#07111f" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6f96b8" stroke-opacity=".045"/></pattern>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#55d6e8"/></marker>
+<marker id="arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#ad91ff"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#54d6a2"/></marker>
+<marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#f4bd65"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<ellipse cx="1550" cy="20" rx="760" ry="500" fill="url(#halo)"/>
+<rect x="60" y="48" width="8" height="76" rx="4" fill="#55d6e8"/>
+<text x="90" y="67" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="2.3">AICC / АРХИТЕКТУРНЫЙ КЕЙС</text>
+<text x="90" y="119" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="45" font-weight="700" text-anchor="start" letter-spacing="0">CI/CD и цепочка поставки ПО</text>
+<text x="1860" y="68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="1.5">07 / 09</text>
+<text x="1860" y="111" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0">Воспроизводимые сборки, проверки и доказательства</text>
+<path d="M60 145H1860" stroke="#284158"/>
+<path d="M60 1010H1860" stroke="#284158"/>
+<text x="60" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0.7">ПРИВАТНЫЙ · В РАБОТЕ  /  ПРОВЕРЕНО В ИЗОЛИРОВАННОМ KIND, НЕ В PRODUCTION</text>
+<text x="1860" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="end" letter-spacing="1.2">AICC · 2026</text>
+<rect x="60" y="175" width="400" height="36" rx="18" fill="#54d6a2" fill-opacity=".10" stroke="#54d6a2" stroke-opacity=".5"/>
+<text x="260.0" y="199" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0.5">РЕАЛИЗОВАНО · ЛОКАЛЬНЫЕ ТЕСТЫ</text>
+<rect x="60" y="260" width="385" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="60" y="278" width="4" height="154" rx="2" fill="#55d6e8"/>
+<text x="84" y="300.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="650" text-anchor="start" letter-spacing="0">Исходный код</text>
+<text x="84" y="332.5" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Версионированный вход</text>
+<rect x="370" y="405" width="55" height="36" rx="18" fill="#55d6e8" fill-opacity=".10" stroke="#55d6e8" stroke-opacity=".5"/>
+<text x="397.5" y="429" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">01</text>
+<path d="M445 355 L505 355" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="505" y="260" width="385" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="505" y="278" width="4" height="154" rx="2" fill="#55d6e8"/>
+<text x="529" y="300.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="650" text-anchor="start" letter-spacing="0">Jenkins</text>
+<text x="529" y="332.5" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Выполнение pipeline и история</text>
+<rect x="815" y="405" width="55" height="36" rx="18" fill="#55d6e8" fill-opacity=".10" stroke="#55d6e8" stroke-opacity=".5"/>
+<text x="842.5" y="429" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">02</text>
+<path d="M890 355 L950 355" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="950" y="260" width="385" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="950" y="278" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="974" y="300.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="650" text-anchor="start" letter-spacing="0">Тесты</text>
+<text x="974" y="332.5" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Unit, contract и integration</text>
+<rect x="1260" y="405" width="55" height="36" rx="18" fill="#54d6a2" fill-opacity=".10" stroke="#54d6a2" stroke-opacity=".5"/>
+<text x="1287.5" y="429" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">03</text>
+<path d="M1335 355 L1395 355" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="1395" y="260" width="385" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1395" y="278" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="1419" y="300.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="650" text-anchor="start" letter-spacing="0">Проверка зависимостей</text>
+<text x="1419" y="332.5" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Проверка входов сборки</text>
+<rect x="1705" y="405" width="55" height="36" rx="18" fill="#54d6a2" fill-opacity=".10" stroke="#54d6a2" stroke-opacity=".5"/>
+<text x="1732.5" y="429" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">04</text>
+<rect x="60" y="580" width="320" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="60" y="598" width="4" height="154" rx="2" fill="#55d6e8"/>
+<text x="84" y="620.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Docker</text>
+<text x="84" y="650.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Воспроизводимые образы</text>
+<text x="84" y="674.4399999999999" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">сервисов</text>
+<rect x="305" y="725" width="55" height="36" rx="18" fill="#55d6e8" fill-opacity=".10" stroke="#55d6e8" stroke-opacity=".5"/>
+<text x="332.5" y="749" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">05</text>
+<path d="M380 675 L415 675" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="415" y="580" width="320" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="415" y="598" width="4" height="154" rx="2" fill="#f4bd65"/>
+<text x="439" y="620.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Trivy</text>
+<text x="439" y="650.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Проверка безопасности</text>
+<text x="439" y="674.4399999999999" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">контейнеров</text>
+<rect x="660" y="725" width="55" height="36" rx="18" fill="#f4bd65" fill-opacity=".10" stroke="#f4bd65" stroke-opacity=".5"/>
+<text x="687.5" y="749" fill="#f4bd65" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">06</text>
+<path d="M735 675 L770 675" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="770" y="580" width="320" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="770" y="598" width="4" height="154" rx="2" fill="#ad91ff"/>
+<text x="794" y="620.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Syft</text>
+<text x="794" y="650.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">CycloneDX / SPDX SBOM</text>
+<rect x="1015" y="725" width="55" height="36" rx="18" fill="#ad91ff" fill-opacity=".10" stroke="#ad91ff" stroke-opacity=".5"/>
+<text x="1042.5" y="749" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">07</text>
+<path d="M1090 675 L1125 675" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="1125" y="580" width="320" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1125" y="598" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="1149" y="620.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Проверка образа</text>
+<text x="1149" y="650.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Digest зафиксирован и проверен</text>
+<rect x="1370" y="725" width="55" height="36" rx="18" fill="#54d6a2" fill-opacity=".10" stroke="#54d6a2" stroke-opacity=".5"/>
+<text x="1397.5" y="749" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">08</text>
+<path d="M1445 675 L1480 675" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="1480" y="580" width="320" height="190" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1480" y="598" width="4" height="154" rx="2" fill="#54d6a2"/>
+<text x="1504" y="620.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" text-anchor="start" letter-spacing="0">Helm</text>
+<text x="1504" y="650.14" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Артефакты развёртывания</text>
+<rect x="1725" y="725" width="55" height="36" rx="18" fill="#54d6a2" fill-opacity=".10" stroke="#54d6a2" stroke-opacity=".5"/>
+<text x="1752.5" y="749" fill="#54d6a2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="0.5">09</text>
+<path d="M1640 450 L1770 450 L1770 530 L250 530 L250 580" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="60" y="835" width="1760" height="125" rx="16" fill="#f4bd6512" stroke="#f4bd65" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="82" y="869" fill="#f4bd65" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">ЗАПЛАНИРОВАНО / НЕ ЗАВЕРШЕНО</text>
+<text x="82" y="901" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Публикация в GHCR · GitOps promotion · развёртывание Argo CD не считаются завершёнными. Проверенный объём: локальное выполнение pipeline, проверки безопасности и генерация SBOM.</text>
+</svg>

@@ -1,0 +1,765 @@
+{
+  "baseUrl": "http://127.0.0.1:41737",
+  "checks": [
+    {
+      "language": "en",
+      "viewport": "desktop",
+      "layout": {
+        "ratio": 1.7778171599280994,
+        "fit": "contain",
+        "naturalWidth": 1920,
+        "naturalHeight": 1080,
+        "frameRect": {
+          "top": 418.15625,
+          "width": 1097.21875,
+          "height": 617.171875
+        },
+        "buttonRect": {
+          "top": 419.15625,
+          "width": 1095.21875,
+          "height": 615.171875
+        },
+        "imageRect": {
+          "top": 419.15625,
+          "width": 1095.21875,
+          "height": 615.171875
+        },
+        "dialogOpen": false,
+        "others": [
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          }
+        ]
+      },
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      },
+      "visitedSlides": [
+        "images/carousels/ai-command-center/slide-01-en.webp",
+        "images/carousels/ai-command-center/slide-02-en.webp",
+        "images/carousels/ai-command-center/slide-03-en.webp",
+        "images/carousels/ai-command-center/slide-04-en.webp",
+        "images/carousels/ai-command-center/slide-05-en.webp",
+        "images/carousels/ai-command-center/slide-06-en.webp",
+        "images/carousels/ai-command-center/slide-07-en.webp",
+        "images/carousels/ai-command-center/slide-08-en.webp",
+        "images/carousels/ai-command-center/slide-09-en.webp"
+      ],
+      "previousNextWrapAndKeyboard": "PASS",
+      "dialogKeyboardCloseFocus": "PASS",
+      "page": "projects.html",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "language": "en",
+      "viewport": "tablet",
+      "layout": {
+        "ratio": 1.7777777777777777,
+        "fit": "contain",
+        "naturalWidth": 1920,
+        "naturalHeight": 1080,
+        "frameRect": {
+          "top": 275.75,
+          "width": 710,
+          "height": 399.375
+        },
+        "buttonRect": {
+          "top": 276.75,
+          "width": 708,
+          "height": 397.375
+        },
+        "imageRect": {
+          "top": 276.75,
+          "width": 708,
+          "height": 397.375
+        },
+        "dialogOpen": false,
+        "others": [
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          }
+        ]
+      },
+      "overflow": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768
+      },
+      "dialogKeyboardCloseFocus": "PASS",
+      "page": "projects.html",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "language": "en",
+      "viewport": "mobile",
+      "layout": {
+        "ratio": 1.7777777777777777,
+        "fit": "contain",
+        "naturalWidth": 1920,
+        "naturalHeight": 1080,
+        "frameRect": {
+          "top": 287.015625,
+          "width": 340,
+          "height": 191.25
+        },
+        "buttonRect": {
+          "top": 288.015625,
+          "width": 338,
+          "height": 189.25
+        },
+        "imageRect": {
+          "top": 288.015625,
+          "width": 338,
+          "height": 189.25
+        },
+        "dialogOpen": false,
+        "others": [
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          }
+        ]
+      },
+      "overflow": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390
+      },
+      "dialogKeyboardCloseFocus": "PASS",
+      "touchSwipe": "1 / 9 -> 2 / 9",
+      "page": "projects.html",
+      "theme": "dark",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "page": "projects.html",
+      "language": "en",
+      "theme": "light",
+      "toggleColors": [
+        "rgb(255, 255, 255)",
+        "rgb(205, 205, 205)"
+      ],
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      }
+    },
+    {
+      "language": "ru",
+      "viewport": "desktop",
+      "layout": {
+        "ratio": 1.7778171599280994,
+        "fit": "contain",
+        "naturalWidth": 1920,
+        "naturalHeight": 1080,
+        "frameRect": {
+          "top": 418.15625,
+          "width": 1097.21875,
+          "height": 617.171875
+        },
+        "buttonRect": {
+          "top": 419.15625,
+          "width": 1095.21875,
+          "height": 615.171875
+        },
+        "imageRect": {
+          "top": 419.15625,
+          "width": 1095.21875,
+          "height": 615.171875
+        },
+        "dialogOpen": false,
+        "others": [
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          }
+        ]
+      },
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      },
+      "visitedSlides": [
+        "images/carousels/ai-command-center/slide-01-ru.webp",
+        "images/carousels/ai-command-center/slide-02-ru.webp",
+        "images/carousels/ai-command-center/slide-03-ru.webp",
+        "images/carousels/ai-command-center/slide-04-ru.webp",
+        "images/carousels/ai-command-center/slide-05-ru.webp",
+        "images/carousels/ai-command-center/slide-06-ru.webp",
+        "images/carousels/ai-command-center/slide-07-ru.webp",
+        "images/carousels/ai-command-center/slide-08-ru.webp",
+        "images/carousels/ai-command-center/slide-09-ru.webp"
+      ],
+      "previousNextWrapAndKeyboard": "PASS",
+      "dialogKeyboardCloseFocus": "PASS",
+      "page": "projects.html",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "language": "ru",
+      "viewport": "tablet",
+      "layout": {
+        "ratio": 1.7777777777777777,
+        "fit": "contain",
+        "naturalWidth": 1920,
+        "naturalHeight": 1080,
+        "frameRect": {
+          "top": 275.9375,
+          "width": 710,
+          "height": 399.375
+        },
+        "buttonRect": {
+          "top": 276.9375,
+          "width": 708,
+          "height": 397.375
+        },
+        "imageRect": {
+          "top": 276.9375,
+          "width": 708,
+          "height": 397.375
+        },
+        "dialogOpen": false,
+        "others": [
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          }
+        ]
+      },
+      "overflow": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768
+      },
+      "dialogKeyboardCloseFocus": "PASS",
+      "page": "projects.html",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "language": "ru",
+      "viewport": "mobile",
+      "layout": {
+        "ratio": 1.7777777777777777,
+        "fit": "contain",
+        "naturalWidth": 1920,
+        "naturalHeight": 1080,
+        "frameRect": {
+          "top": 287.421875,
+          "width": 340,
+          "height": 191.25
+        },
+        "buttonRect": {
+          "top": 288.421875,
+          "width": 338,
+          "height": 189.25
+        },
+        "imageRect": {
+          "top": 288.421875,
+          "width": 338,
+          "height": 189.25
+        },
+        "dialogOpen": false,
+        "others": [
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          },
+          {
+            "ratio": 0.8,
+            "fit": "cover"
+          }
+        ]
+      },
+      "overflow": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390
+      },
+      "dialogKeyboardCloseFocus": "PASS",
+      "touchSwipe": "1 / 9 -> 2 / 9",
+      "page": "projects.html",
+      "theme": "dark",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "page": "projects.html",
+      "language": "ru",
+      "theme": "light",
+      "toggleColors": [
+        "rgb(255, 255, 255)",
+        "rgb(204, 204, 204)"
+      ],
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      }
+    },
+    {
+      "language": "en",
+      "cards": 6,
+      "caseStudyLink": true,
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      },
+      "page": "ai-engineer.html",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "language": "en",
+      "cards": 6,
+      "caseStudyLink": true,
+      "overflow": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768
+      },
+      "page": "ai-engineer.html",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "language": "en",
+      "cards": 6,
+      "caseStudyLink": true,
+      "overflow": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390
+      },
+      "page": "ai-engineer.html",
+      "theme": "dark",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "page": "ai-engineer.html",
+      "language": "en",
+      "theme": "light",
+      "toggleColors": [
+        "rgb(255, 255, 255)",
+        "rgb(204, 204, 204)"
+      ],
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      }
+    },
+    {
+      "language": "ru",
+      "cards": 6,
+      "caseStudyLink": true,
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      },
+      "page": "ai-engineer.html",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "language": "ru",
+      "cards": 6,
+      "caseStudyLink": true,
+      "overflow": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768
+      },
+      "page": "ai-engineer.html",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "language": "ru",
+      "cards": 6,
+      "caseStudyLink": true,
+      "overflow": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390
+      },
+      "page": "ai-engineer.html",
+      "theme": "dark",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "page": "ai-engineer.html",
+      "language": "ru",
+      "theme": "light",
+      "toggleColors": [
+        "rgb(255, 255, 255)",
+        "rgb(205, 205, 205)"
+      ],
+      "overflow": {
+        "viewport": 1440,
+        "document": 1425,
+        "body": 1425
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/screenshots/aicc-portfolio/projects-desktop-en-dark.png",
+    "docs/screenshots/aicc-portfolio/projects-tablet-en-dark.png",
+    "docs/screenshots/aicc-portfolio/projects-mobile-en-dark.png",
+    "docs/screenshots/aicc-portfolio/projects-desktop-en-light.png",
+    "docs/screenshots/aicc-portfolio/projects-desktop-ru-dark.png",
+    "docs/screenshots/aicc-portfolio/projects-tablet-ru-dark.png",
+    "docs/screenshots/aicc-portfolio/projects-mobile-ru-dark.png",
+    "docs/screenshots/aicc-portfolio/projects-desktop-ru-light.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-desktop-en-dark.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-tablet-en-dark.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-mobile-en-dark.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-desktop-en-light.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-desktop-ru-dark.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-tablet-ru-dark.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-mobile-ru-dark.png",
+    "docs/screenshots/aicc-portfolio/ai-engineer-desktop-ru-light.png"
+  ],
+  "languageSwitchWithoutStaleImages": "PASS",
+  "runtimeExceptions": [],
+  "consoleErrors": [],
+  "logErrors": [],
+  "preExistingFaviconWarnings": [
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197108122.296,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.24"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197109182.979,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.136"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197109787.463,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.199"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197110831.881,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.264"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197111519.07,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.327"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197112482.128,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.416"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197113106.458,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.479"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197114112.485,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.544"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197114799.628,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.561"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197115265.8,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.576"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197115777.536,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.591"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197116268.596,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.606"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197116900.385,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.621"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197117361.218,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.636"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197117859.797,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.651"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197118366.837,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.666"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "timestamp": 1797197119027.934,
+          "url": "http://127.0.0.1:41737/favicon.ico",
+          "networkRequestId": "637067.727"
+        }
+      }
+    }
+  ],
+  "verdict": "PASS"
+}

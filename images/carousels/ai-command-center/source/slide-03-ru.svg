@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Модель распределённого взаимодействия</title>
+<desc id="desc">Запрос/ответ против асинхронных фактов</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="0.55" stop-color="#0a1728"/><stop offset="1" stop-color="#10182b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#1b6575" stop-opacity=".22"/><stop offset="1" stop-color="#07111f" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6f96b8" stroke-opacity=".045"/></pattern>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#55d6e8"/></marker>
+<marker id="arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#ad91ff"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#54d6a2"/></marker>
+<marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#f4bd65"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<ellipse cx="1550" cy="20" rx="760" ry="500" fill="url(#halo)"/>
+<rect x="60" y="48" width="8" height="76" rx="4" fill="#55d6e8"/>
+<text x="90" y="67" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" letter-spacing="2.3">AICC / АРХИТЕКТУРНЫЙ КЕЙС</text>
+<text x="90" y="119" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="45" font-weight="700" text-anchor="start" letter-spacing="0">Модель распределённого взаимодействия</text>
+<text x="1860" y="68" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="1.5">03 / 09</text>
+<text x="1860" y="111" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0">Запрос/ответ против асинхронных фактов</text>
+<path d="M60 145H1860" stroke="#284158"/>
+<path d="M60 1010H1860" stroke="#284158"/>
+<text x="60" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0.7">ПРИВАТНЫЙ · В РАБОТЕ  /  ПРОВЕРЕНО В ИЗОЛИРОВАННОМ KIND, НЕ В PRODUCTION</text>
+<text x="1860" y="1047" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="end" letter-spacing="1.2">AICC · 2026</text>
+<rect x="60" y="180" width="850" height="675" rx="18" fill="#55d6e808" stroke="#55d6e8" stroke-width="1.5"/>
+<text x="90" y="220" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.8">СИНХРОННО · НЕМЕДЛЕННЫЙ ОТВЕТ</text>
+<text x="90" y="263" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">REST APIs</text>
+<rect x="100" y="310" width="210" height="115" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="100" y="328" width="4" height="79" rx="2" fill="#55d6e8"/>
+<text x="124" y="350.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Клиент</text>
+<text x="124" y="381.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Команда или</text>
+<text x="124" y="408.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">запрос</text>
+<rect x="405" y="310" width="210" height="115" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="405" y="328" width="4" height="79" rx="2" fill="#55d6e8"/>
+<text x="429" y="350.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">API Gateway</text>
+<text x="429" y="381.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Маршрутизация и</text>
+<text x="429" y="408.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">проверка</text>
+<rect x="670" y="310" width="190" height="115" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="670" y="328" width="4" height="79" rx="2" fill="#55d6e8"/>
+<text x="694" y="350.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0">API сервиса</text>
+<text x="694" y="378.96" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Бизнес-действие</text>
+<path d="M310 367 L405 367" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<path d="M615 367 L670 367" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-cyan)"/>
+<rect x="270" y="515" width="420" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="270" y="533" width="4" height="89" rx="2" fill="#55d6e8"/>
+<text x="294" y="555.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Запрос между сервисами</text>
+<text x="294" y="586.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Используется, когда вызывающей</text>
+<text x="294" y="613.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">стороне нужен немедленный результат</text>
+<text x="294" y="640.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">или проверка.</text>
+<path d="M765 425 L765 577 L690 577" fill="none" stroke="#55d6e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-cyan)"/>
+<rect x="100" y="700" width="760" height="110" rx="16" fill="#55d6e812" stroke="#55d6e8" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="122" y="734" fill="#55d6e8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">Явный эксплуатационный контракт</text>
+<text x="122" y="766" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Версионированные API · проверка · таймауты · ограниченные повторы · correlation</text>
+<text x="122" y="791" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">ID</text>
+<rect x="1010" y="180" width="850" height="675" rx="18" fill="#ad91ff08" stroke="#ad91ff" stroke-width="1.5"/>
+<text x="1040" y="220" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="1.8">АСИНХРОННО · НАДЁЖНЫЙ ПОТОК СОБЫТИЙ</text>
+<text x="1040" y="263" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">Kafka</text>
+<rect x="1050" y="310" width="220" height="115" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1050" y="328" width="4" height="79" rx="2" fill="#ad91ff"/>
+<text x="1074" y="350.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Издатель</text>
+<text x="1074" y="381.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Фиксирует</text>
+<text x="1074" y="408.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">бизнес-факт</text>
+<rect x="1320" y="310" width="210" height="115" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1320" y="328" width="4" height="79" rx="2" fill="#ad91ff"/>
+<text x="1344" y="350.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0">Топики Kafka</text>
+<text x="1344" y="378.96" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Транспорт и</text>
+<text x="1344" y="405.96" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">хранение</text>
+<rect x="1580" y="310" width="230" height="115" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1580" y="328" width="4" height="79" rx="2" fill="#ad91ff"/>
+<text x="1604" y="350.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Потребитель</text>
+<text x="1604" y="381.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Реагирует</text>
+<text x="1604" y="408.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">независимо</text>
+<path d="M1270 367 L1320 367" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<path d="M1530 367 L1580 367" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+<rect x="1190" y="515" width="500" height="125" rx="18" fill="#11243a" stroke="#284158" stroke-width="1.5"/>
+<rect x="1190" y="533" width="4" height="89" rx="2" fill="#ad91ff"/>
+<text x="1214" y="555.0" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">Независимая обработка событий</text>
+<text x="1214" y="586.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">Используется для процессов, которым не нужен</text>
+<text x="1214" y="613.32" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">немедленный ответ.</text>
+<path d="M1695 425 L1695 577 L1690 577" fill="none" stroke="#ad91ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#arrow-violet)"/>
+<rect x="1050" y="700" width="760" height="110" rx="16" fill="#ad91ff12" stroke="#ad91ff" stroke-width="1.5" stroke-dasharray="9 8"/>
+<text x="1072" y="734" fill="#ad91ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">Контракт доставки</text>
+<text x="1072" y="766" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">At-least-once · ID событий · дедупликация · повторы · восстановление</text>
+<text x="960" y="912" fill="#f2f7fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" text-anchor="middle" letter-spacing="0">Kafka не используется для каждого взаимодействия.</text>
+<text x="960" y="947" fill="#a7b8ca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0">Способ взаимодействия определяется бизнес-задачей.</text>
+</svg>

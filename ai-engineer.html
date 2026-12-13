@@ -88,10 +88,10 @@
                     <p class="j-comp" data-lang-ru="Компетенции: фронтенд, API, интеграция моделей." data-lang-en="Competences: frontend, API, model integration.">Competences…</p>
                 </li>
                 <li>
-                    <h4 data-lang-ru="6. Оркестрация агентов" data-lang-en="6. Agent Orchestration">6. Agent Orchestration</h4>
-                    <p class="j-task" data-lang-ru="Практическая задача: управлять несколькими агентами и их правами." data-lang-en="Practical task: coordinate multiple agents and their permissions.">Task…</p>
-                    <p class="j-project" data-lang-ru="Проект: AI Command Center (приватный)." data-lang-en="Project: AI Command Center (private).">Project…</p>
-                    <p class="j-comp" data-lang-ru="Компетенции: реестр агентов, governance, согласования, наблюдаемость." data-lang-en="Competences: agent registry, governance, approvals, observability.">Competences…</p>
+                    <h4 data-lang-ru="6. Оркестрация и распределённые системы" data-lang-en="6. Agent Orchestration & Distributed Systems">6. Agent Orchestration & Distributed Systems</h4>
+                    <p class="j-task" data-lang-ru="Практическая задача: управлять агентами, состоянием выполнения и надёжностью распределённой платформы." data-lang-en="Practical task: govern agents, execution state and reliability across a distributed platform.">Task…</p>
+                    <p class="j-project" data-lang-ru="Проект: AI Command Center — девять сервисов, Outbox/Inbox, Kubernetes, Jenkins и observability (приватный)." data-lang-en="Project: AI Command Center — nine services, Outbox/Inbox, Kubernetes, Jenkins and observability (private).">Project…</p>
+                    <p class="j-comp" data-lang-ru="Компетенции: границы сервисов, Kafka, идемпотентность, PostgreSQL, Helm, CI/CD и эксплуатационная проверка." data-lang-en="Competences: service boundaries, Kafka, idempotency, PostgreSQL, Helm, CI/CD and operational validation.">Competences…</p>
                 </li>
                 <li>
                     <h4 data-lang-ru="7. Локальная AI-инфраструктура" data-lang-en="7. Local AI Infrastructure">7. Local AI Infra</h4>
@@ -131,6 +131,59 @@
                     <ul><li>AI Output Validation</li><li>Evaluation</li><li>Regression Testing</li><li>Reliability</li><li>Observability</li><li>Deterministic Controls</li></ul>
                 </div>
             </div>
+        </section>
+
+        <!-- MICROSERVICES & DISTRIBUTED SYSTEMS -->
+        <section class="ai-section" id="distributed-systems">
+            <h3 data-lang-ru="Микросервисы и распределённые системы" data-lang-en="Microservices & Distributed Systems">Microservices &amp; Distributed Systems</h3>
+            <p class="ai-section-intro"
+               data-lang-ru="Архитектурные практики, применённые в AI Command Center и проверенные в изолированном Kubernetes — без заявления о production-готовности."
+               data-lang-en="Architecture practices applied in AI Command Center and verified in isolated Kubernetes — without claiming production readiness.">Architecture practices…</p>
+            <div class="domains distributed-domains">
+                <div class="domain">
+                    <h4 data-lang-ru="Архитектура микросервисов" data-lang-en="Microservices Architecture">Microservices Architecture</h4>
+                    <ul>
+                        <li data-lang-ru="Девять независимо развёртываемых сервисов" data-lang-en="Nine independently deployable services">Nine independently deployable services</li>
+                        <li data-lang-ru="Явная бизнес-ответственность и границы" data-lang-en="Explicit business responsibility and boundaries">Explicit business responsibility and boundaries</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h4 data-lang-ru="Распределённое взаимодействие" data-lang-en="Distributed Communication">Distributed Communication</h4>
+                    <ul>
+                        <li data-lang-ru="Синхронные REST API" data-lang-en="Synchronous REST APIs">Synchronous REST APIs</li>
+                        <li data-lang-ru="Асинхронные события через Kafka" data-lang-en="Asynchronous events through Kafka">Asynchronous events through Kafka</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h4 data-lang-ru="Архитектура данных" data-lang-en="Data Architecture">Data Architecture</h4>
+                    <ul>
+                        <li data-lang-ru="PostgreSQL принадлежит отдельным сервисам" data-lang-en="Service-owned PostgreSQL persistence">Service-owned PostgreSQL persistence</li>
+                        <li data-lang-ru="Redis для кеша и временного состояния" data-lang-en="Redis for cache and temporary state">Redis for cache and temporary state</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h4 data-lang-ru="Надёжность событий" data-lang-en="Event Reliability">Event Reliability</h4>
+                    <ul>
+                        <li data-lang-ru="Transactional Outbox и durable Inbox" data-lang-en="Transactional Outbox and durable Inbox">Transactional Outbox and durable Inbox</li>
+                        <li data-lang-ru="Дедупликация, идемпотентность и восстановление" data-lang-en="Deduplication, idempotency and recovery">Deduplication, idempotency and recovery</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h4 data-lang-ru="Cloud-native инфраструктура" data-lang-en="Cloud-Native Infrastructure">Cloud-Native Infrastructure</h4>
+                    <ul>
+                        <li>Docker · Kubernetes · Helm</li>
+                        <li data-lang-ru="Health checks, миграции и digest образов" data-lang-en="Health checks, migrations and image digests">Health checks, migrations and image digests</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h4 data-lang-ru="DevOps и наблюдаемость" data-lang-en="DevOps & Observability">DevOps &amp; Observability</h4>
+                    <ul>
+                        <li>Jenkins · Prometheus · Grafana · Alertmanager</li>
+                        <li data-lang-ru="Security scanning, SBOM и проверка восстановления" data-lang-en="Security scanning, SBOM and recovery validation">Security scanning, SBOM and recovery validation</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="ai-more"><a href="projects.html#project-ai-command-center" data-lang-ru="Открыть архитектурный кейс AICC →" data-lang-en="Explore the AICC architecture case study →">Explore the AICC architecture case study →</a></p>
         </section>
 
         <!-- PRINCIPLES -->
@@ -189,7 +242,7 @@
                 </a>
                 <a href="projects.html#project-ai-command-center" class="featured-card">
                     <strong>AI Command Center</strong>
-                    <span data-lang-ru="Оркестрация и управление агентами (приватный)" data-lang-en="Agent orchestration and governance (private)">Orchestration</span>
+                    <span data-lang-ru="Девять микросервисов, Kafka, Kubernetes и надёжная обработка событий (приватный)" data-lang-en="Nine microservices, Kafka, Kubernetes and reliable event processing (private)">Distributed AI platform</span>
                 </a>
             </div>
             <p class="ai-more"><a href="projects.html" data-lang-ru="Все проекты →" data-lang-en="All projects →">All projects →</a></p>
